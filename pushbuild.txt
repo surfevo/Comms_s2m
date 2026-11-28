@@ -1,3 +1,4 @@
 # One line per release: append what changed and the CI cuts the next tag.
 First release: sm_mute, sm_gag and sm_silence for the session or for a time (kept in SQLite or MySQL), their lifts by target or SteamID, and sm_comms.
 A mute or gag without a time works on the first player on the server too (user id 0 counted as nobody).
+Commands are named without sm_ (sm_ and s2m_ still work on the console); a name the engine has is sm_<name> on the console and !<name> in chat with Source2Mod v1.0.70+.
