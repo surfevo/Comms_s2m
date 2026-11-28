@@ -1,0 +1,128 @@
+// Comms_s2m: Traditional Chinese phrases (zho). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"zho"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"zho"		"ADMIN"
+	}
+	"See Console"
+	{
+		"zho"		"請在主控台查看輸出。"
+	}
+	"Nobody Punished"
+	{
+		"zho"		"伺服器上沒有人被禁麥或禁言。"
+	}
+	"No Permanent"
+	{
+		"zho"		"永久處罰需要 admin.comms.permanent 權限。"
+	}
+	"Database Not Ready"
+	{
+		"zho"		"資料庫未連線（請查看伺服器日誌）：只有不帶時間的處罰可用。"
+	}
+	"For Session"
+	{
+		"zho"		"直到中斷連線"
+	}
+	"Permanently"
+	{
+		"zho"		"永久"
+	}
+	"For Duration"
+	{
+		"zho"		"時長 {1}"
+	}
+	"You Were Muted"
+	{
+		"zho"		"你已被禁麥（{1}）。"
+	}
+	"You Were Gagged"
+	{
+		"zho"		"你已被禁言（{1}）。"
+	}
+	"You Were Silenced"
+	{
+		"zho"		"你已被禁麥並禁言（{1}）。"
+	}
+	"You Are Gagged"
+	{
+		"zho"		"你正處於禁言狀態（{1}）。"
+	}
+	"You Are Gagged Reason"
+	{
+		"zho"		"你正處於禁言狀態（{1}）：{2}"
+	}
+	"Mute Expired"
+	{
+		"zho"		"你的禁麥已結束。"
+	}
+	"Gag Expired"
+	{
+		"zho"		"你的禁言已結束。"
+	}
+	"Activity Muted"
+	{
+		"zho"		"{1} 禁麥了 {2}（{3}）。"
+	}
+	"Activity Muted Reason"
+	{
+		"zho"		"{1} 禁麥了 {2}（{3}），原因：{4}。"
+	}
+	"Activity Gagged"
+	{
+		"zho"		"{1} 禁言了 {2}（{3}）。"
+	}
+	"Activity Gagged Reason"
+	{
+		"zho"		"{1} 禁言了 {2}（{3}），原因：{4}。"
+	}
+	"Activity Silenced"
+	{
+		"zho"		"{1} 對 {2} 禁麥並禁言（{3}）。"
+	}
+	"Activity Silenced Reason"
+	{
+		"zho"		"{1} 對 {2} 禁麥並禁言（{3}），原因：{4}。"
+	}
+	"Activity Unmuted"
+	{
+		"zho"		"{1} 解除了 {2} 的禁麥。"
+	}
+	"Activity Ungagged"
+	{
+		"zho"		"{1} 解除了 {2} 的禁言。"
+	}
+	"Activity Unsilenced"
+	{
+		"zho"		"{1} 解除了 {2} 的禁麥和禁言。"
+	}
+	"Mute Usage"
+	{
+		"zho"		"用法: sm_mute <目標> [時間] [原因] -- 時間以分鐘為單位，或 30m / 2h / 1d / 1w，0 為永久；不填時間則直到中斷連線"
+	}
+	"Gag Usage"
+	{
+		"zho"		"用法: sm_gag <目標> [時間] [原因]"
+	}
+	"Silence Usage"
+	{
+		"zho"		"用法: sm_silence <目標> [時間] [原因]"
+	}
+	"Unmute Usage"
+	{
+		"zho"		"用法: sm_unmute <目標|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"zho"		"用法: sm_ungag <目標|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"zho"		"用法: sm_unsilence <目標|steamid>"
+	}
+}

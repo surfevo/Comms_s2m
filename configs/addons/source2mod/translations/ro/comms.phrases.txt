@@ -1,0 +1,128 @@
+// Comms_s2m: Romanian phrases (ro). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"ro"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"ro"		"ADMIN"
+	}
+	"See Console"
+	{
+		"ro"		"Vezi rezultatul în consolă."
+	}
+	"Nobody Punished"
+	{
+		"ro"		"Nimeni de pe server nu are mute sau gag."
+	}
+	"No Permanent"
+	{
+		"ro"		"O pedeapsă permanentă necesită permisiunea admin.comms.permanent."
+	}
+	"Database Not Ready"
+	{
+		"ro"		"Baza de date nu este conectată (vezi logul serverului): funcționează doar pedepsele fără durată."
+	}
+	"For Session"
+	{
+		"ro"		"până la deconectare"
+	}
+	"Permanently"
+	{
+		"ro"		"permanent"
+	}
+	"For Duration"
+	{
+		"ro"		"pentru {1}"
+	}
+	"You Were Muted"
+	{
+		"ro"		"Ai primit mute {1}."
+	}
+	"You Were Gagged"
+	{
+		"ro"		"Ai primit gag {1}."
+	}
+	"You Were Silenced"
+	{
+		"ro"		"Ai primit silence (voce și chat) {1}."
+	}
+	"You Are Gagged"
+	{
+		"ro"		"Ai gag {1}."
+	}
+	"You Are Gagged Reason"
+	{
+		"ro"		"Ai gag {1}: {2}"
+	}
+	"Mute Expired"
+	{
+		"ro"		"Mute-ul tău a expirat."
+	}
+	"Gag Expired"
+	{
+		"ro"		"Gag-ul tău a expirat."
+	}
+	"Activity Muted"
+	{
+		"ro"		"{1} i-a dat mute lui {2} {3}."
+	}
+	"Activity Muted Reason"
+	{
+		"ro"		"{1} i-a dat mute lui {2} {3} ({4})."
+	}
+	"Activity Gagged"
+	{
+		"ro"		"{1} i-a dat gag lui {2} {3}."
+	}
+	"Activity Gagged Reason"
+	{
+		"ro"		"{1} i-a dat gag lui {2} {3} ({4})."
+	}
+	"Activity Silenced"
+	{
+		"ro"		"{1} i-a dat silence lui {2} {3}."
+	}
+	"Activity Silenced Reason"
+	{
+		"ro"		"{1} i-a dat silence lui {2} {3} ({4})."
+	}
+	"Activity Unmuted"
+	{
+		"ro"		"{1} i-a scos mute-ul lui {2}."
+	}
+	"Activity Ungagged"
+	{
+		"ro"		"{1} i-a scos gag-ul lui {2}."
+	}
+	"Activity Unsilenced"
+	{
+		"ro"		"{1} i-a scos silence-ul lui {2}."
+	}
+	"Mute Usage"
+	{
+		"ro"		"Utilizare: sm_mute <țintă> [timp] [motiv] -- timp în minute, sau 30m / 2h / 1d / 1w, 0 permanent; fără timp până la deconectare"
+	}
+	"Gag Usage"
+	{
+		"ro"		"Utilizare: sm_gag <țintă> [timp] [motiv]"
+	}
+	"Silence Usage"
+	{
+		"ro"		"Utilizare: sm_silence <țintă> [timp] [motiv]"
+	}
+	"Unmute Usage"
+	{
+		"ro"		"Utilizare: sm_unmute <țintă|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"ro"		"Utilizare: sm_ungag <țintă|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"ro"		"Utilizare: sm_unsilence <țintă|steamid>"
+	}
+}

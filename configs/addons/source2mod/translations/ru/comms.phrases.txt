@@ -1,0 +1,128 @@
+// Comms_s2m: Russian phrases (ru). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"ru"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"ru"		"ADMIN"
+	}
+	"See Console"
+	{
+		"ru"		"Результат смотри в консоли."
+	}
+	"Nobody Punished"
+	{
+		"ru"		"На сервере ни у кого нет мута или гага."
+	}
+	"No Permanent"
+	{
+		"ru"		"Для наказания навсегда нужно право admin.comms.permanent."
+	}
+	"Database Not Ready"
+	{
+		"ru"		"База данных не подключена (см. лог сервера): работают только наказания без срока."
+	}
+	"For Session"
+	{
+		"ru"		"до отключения"
+	}
+	"Permanently"
+	{
+		"ru"		"навсегда"
+	}
+	"For Duration"
+	{
+		"ru"		"на {1}"
+	}
+	"You Were Muted"
+	{
+		"ru"		"Ты получил мут {1}."
+	}
+	"You Were Gagged"
+	{
+		"ru"		"Ты получил гаг {1}."
+	}
+	"You Were Silenced"
+	{
+		"ru"		"Ты получил полную блокировку (голос и чат) {1}."
+	}
+	"You Are Gagged"
+	{
+		"ru"		"У тебя гаг {1}."
+	}
+	"You Are Gagged Reason"
+	{
+		"ru"		"У тебя гаг {1}: {2}"
+	}
+	"Mute Expired"
+	{
+		"ru"		"Твой мут закончился."
+	}
+	"Gag Expired"
+	{
+		"ru"		"Твой гаг закончился."
+	}
+	"Activity Muted"
+	{
+		"ru"		"{1} выдал мут игроку {2} {3}."
+	}
+	"Activity Muted Reason"
+	{
+		"ru"		"{1} выдал мут игроку {2} {3} ({4})."
+	}
+	"Activity Gagged"
+	{
+		"ru"		"{1} выдал гаг игроку {2} {3}."
+	}
+	"Activity Gagged Reason"
+	{
+		"ru"		"{1} выдал гаг игроку {2} {3} ({4})."
+	}
+	"Activity Silenced"
+	{
+		"ru"		"{1} заблокировал голос и чат игроку {2} {3}."
+	}
+	"Activity Silenced Reason"
+	{
+		"ru"		"{1} заблокировал голос и чат игроку {2} {3} ({4})."
+	}
+	"Activity Unmuted"
+	{
+		"ru"		"{1} снял мут с игрока {2}."
+	}
+	"Activity Ungagged"
+	{
+		"ru"		"{1} снял гаг с игрока {2}."
+	}
+	"Activity Unsilenced"
+	{
+		"ru"		"{1} снял блокировку голоса и чата с игрока {2}."
+	}
+	"Mute Usage"
+	{
+		"ru"		"Использование: sm_mute <цель> [время] [причина] -- время в минутах, или 30m / 2h / 1d / 1w, 0 навсегда; без времени до отключения"
+	}
+	"Gag Usage"
+	{
+		"ru"		"Использование: sm_gag <цель> [время] [причина]"
+	}
+	"Silence Usage"
+	{
+		"ru"		"Использование: sm_silence <цель> [время] [причина]"
+	}
+	"Unmute Usage"
+	{
+		"ru"		"Использование: sm_unmute <цель|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"ru"		"Использование: sm_ungag <цель|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"ru"		"Использование: sm_unsilence <цель|steamid>"
+	}
+}

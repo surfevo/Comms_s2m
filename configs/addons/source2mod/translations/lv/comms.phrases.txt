@@ -1,0 +1,128 @@
+// Comms_s2m: Latvian phrases (lv). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"lv"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"lv"		"ADMIN"
+	}
+	"See Console"
+	{
+		"lv"		"Rezultāts ir tavā konsolē."
+	}
+	"Nobody Punished"
+	{
+		"lv"		"Nevienam serverī nav ne mute, ne gag."
+	}
+	"No Permanent"
+	{
+		"lv"		"Sodam uz visiem laikiem vajag atļauju admin.comms.permanent."
+	}
+	"Database Not Ready"
+	{
+		"lv"		"Datubāze nav pieslēgta (skat. servera logu): darbojas tikai sodi bez laika."
+	}
+	"For Session"
+	{
+		"lv"		"līdz atvienošanai"
+	}
+	"Permanently"
+	{
+		"lv"		"uz visiem laikiem"
+	}
+	"For Duration"
+	{
+		"lv"		"uz {1}"
+	}
+	"You Were Muted"
+	{
+		"lv"		"Tev uzlika mute {1}."
+	}
+	"You Were Gagged"
+	{
+		"lv"		"Tev uzlika gag {1}."
+	}
+	"You Were Silenced"
+	{
+		"lv"		"Tev uzlika silence (balss un čats) {1}."
+	}
+	"You Are Gagged"
+	{
+		"lv"		"Tev ir gag {1}."
+	}
+	"You Are Gagged Reason"
+	{
+		"lv"		"Tev ir gag {1}: {2}"
+	}
+	"Mute Expired"
+	{
+		"lv"		"Tavs mute ir beidzies."
+	}
+	"Gag Expired"
+	{
+		"lv"		"Tavs gag ir beidzies."
+	}
+	"Activity Muted"
+	{
+		"lv"		"{1} uzlika mute spēlētājam {2} {3}."
+	}
+	"Activity Muted Reason"
+	{
+		"lv"		"{1} uzlika mute spēlētājam {2} {3} ({4})."
+	}
+	"Activity Gagged"
+	{
+		"lv"		"{1} uzlika gag spēlētājam {2} {3}."
+	}
+	"Activity Gagged Reason"
+	{
+		"lv"		"{1} uzlika gag spēlētājam {2} {3} ({4})."
+	}
+	"Activity Silenced"
+	{
+		"lv"		"{1} uzlika silence spēlētājam {2} {3}."
+	}
+	"Activity Silenced Reason"
+	{
+		"lv"		"{1} uzlika silence spēlētājam {2} {3} ({4})."
+	}
+	"Activity Unmuted"
+	{
+		"lv"		"{1} noņēma mute spēlētājam {2}."
+	}
+	"Activity Ungagged"
+	{
+		"lv"		"{1} noņēma gag spēlētājam {2}."
+	}
+	"Activity Unsilenced"
+	{
+		"lv"		"{1} noņēma silence spēlētājam {2}."
+	}
+	"Mute Usage"
+	{
+		"lv"		"Lietojums: sm_mute <mērķis> [laiks] [iemesls] -- laiks minūtēs vai 30m / 2h / 1d / 1w, 0 uz visiem laikiem; bez laika līdz atvienošanai"
+	}
+	"Gag Usage"
+	{
+		"lv"		"Lietojums: sm_gag <mērķis> [laiks] [iemesls]"
+	}
+	"Silence Usage"
+	{
+		"lv"		"Lietojums: sm_silence <mērķis> [laiks] [iemesls]"
+	}
+	"Unmute Usage"
+	{
+		"lv"		"Lietojums: sm_unmute <mērķis|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"lv"		"Lietojums: sm_ungag <mērķis|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"lv"		"Lietojums: sm_unsilence <mērķis|steamid>"
+	}
+}

@@ -1,0 +1,128 @@
+// Comms_s2m: Japanese phrases (jp). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"jp"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"jp"		"ADMIN"
+	}
+	"See Console"
+	{
+		"jp"		"出力はコンソールを確認してください。"
+	}
+	"Nobody Punished"
+	{
+		"jp"		"サーバー上にミュートまたはチャット禁止中のプレイヤーはいません。"
+	}
+	"No Permanent"
+	{
+		"jp"		"永久の処罰には admin.comms.permanent 権限が必要です。"
+	}
+	"Database Not Ready"
+	{
+		"jp"		"データベースに接続されていません（サーバーログを確認してください）: 時間指定なしの処罰のみ使用できます。"
+	}
+	"For Session"
+	{
+		"jp"		"切断まで"
+	}
+	"Permanently"
+	{
+		"jp"		"永久"
+	}
+	"For Duration"
+	{
+		"jp"		"{1}間"
+	}
+	"You Were Muted"
+	{
+		"jp"		"{1}ミュートされました。"
+	}
+	"You Were Gagged"
+	{
+		"jp"		"{1}チャット禁止にされました。"
+	}
+	"You Were Silenced"
+	{
+		"jp"		"ボイスとチャットを{1}禁止されました。"
+	}
+	"You Are Gagged"
+	{
+		"jp"		"{1}チャット禁止中です。"
+	}
+	"You Are Gagged Reason"
+	{
+		"jp"		"{1}チャット禁止中です: {2}"
+	}
+	"Mute Expired"
+	{
+		"jp"		"ミュートが終了しました。"
+	}
+	"Gag Expired"
+	{
+		"jp"		"チャット禁止が終了しました。"
+	}
+	"Activity Muted"
+	{
+		"jp"		"{1}が{2}を{3}ミュートしました。"
+	}
+	"Activity Muted Reason"
+	{
+		"jp"		"{1}が{2}を{3}ミュートしました（{4}）。"
+	}
+	"Activity Gagged"
+	{
+		"jp"		"{1}が{2}を{3}チャット禁止にしました。"
+	}
+	"Activity Gagged Reason"
+	{
+		"jp"		"{1}が{2}を{3}チャット禁止にしました（{4}）。"
+	}
+	"Activity Silenced"
+	{
+		"jp"		"{1}が{2}のボイスとチャットを{3}禁止しました。"
+	}
+	"Activity Silenced Reason"
+	{
+		"jp"		"{1}が{2}のボイスとチャットを{3}禁止しました（{4}）。"
+	}
+	"Activity Unmuted"
+	{
+		"jp"		"{1}が{2}のミュートを解除しました。"
+	}
+	"Activity Ungagged"
+	{
+		"jp"		"{1}が{2}のチャット禁止を解除しました。"
+	}
+	"Activity Unsilenced"
+	{
+		"jp"		"{1}が{2}のボイスとチャットの禁止を解除しました。"
+	}
+	"Mute Usage"
+	{
+		"jp"		"使い方: sm_mute <対象> [時間] [理由] -- 時間は分単位、または 30m / 2h / 1d / 1w、0 で永久、省略すると切断まで"
+	}
+	"Gag Usage"
+	{
+		"jp"		"使い方: sm_gag <対象> [時間] [理由]"
+	}
+	"Silence Usage"
+	{
+		"jp"		"使い方: sm_silence <対象> [時間] [理由]"
+	}
+	"Unmute Usage"
+	{
+		"jp"		"使い方: sm_unmute <対象|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"jp"		"使い方: sm_ungag <対象|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"jp"		"使い方: sm_unsilence <対象|steamid>"
+	}
+}

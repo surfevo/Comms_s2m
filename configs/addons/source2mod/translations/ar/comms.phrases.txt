@@ -1,0 +1,128 @@
+// Comms_s2m: Arabic phrases (ar). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"ar"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"ar"		"ADMIN"
+	}
+	"See Console"
+	{
+		"ar"		"راجع الكونسول لرؤية النتيجة."
+	}
+	"Nobody Punished"
+	{
+		"ar"		"لا أحد على السيرفر مكتوم أو ممنوع من الدردشة."
+	}
+	"No Permanent"
+	{
+		"ar"		"العقوبة الدائمة تحتاج إلى صلاحية admin.comms.permanent."
+	}
+	"Database Not Ready"
+	{
+		"ar"		"قاعدة البيانات غير متصلة (راجع سجل السيرفر): تعمل فقط العقوبات بدون مدة."
+	}
+	"For Session"
+	{
+		"ar"		"حتى قطع الاتصال"
+	}
+	"Permanently"
+	{
+		"ar"		"بشكل دائم"
+	}
+	"For Duration"
+	{
+		"ar"		"لمدة {1}"
+	}
+	"You Were Muted"
+	{
+		"ar"		"تم كتم صوتك {1}."
+	}
+	"You Were Gagged"
+	{
+		"ar"		"تم منعك من الدردشة {1}."
+	}
+	"You Were Silenced"
+	{
+		"ar"		"تم إسكاتك (الصوت والدردشة) {1}."
+	}
+	"You Are Gagged"
+	{
+		"ar"		"أنت ممنوع من الدردشة {1}."
+	}
+	"You Are Gagged Reason"
+	{
+		"ar"		"أنت ممنوع من الدردشة {1}: {2}"
+	}
+	"Mute Expired"
+	{
+		"ar"		"انتهى كتم صوتك."
+	}
+	"Gag Expired"
+	{
+		"ar"		"انتهى منعك من الدردشة."
+	}
+	"Activity Muted"
+	{
+		"ar"		"{1} كتم صوت {2} {3}."
+	}
+	"Activity Muted Reason"
+	{
+		"ar"		"{1} كتم صوت {2} {3} ({4})."
+	}
+	"Activity Gagged"
+	{
+		"ar"		"{1} منع {2} من الدردشة {3}."
+	}
+	"Activity Gagged Reason"
+	{
+		"ar"		"{1} منع {2} من الدردشة {3} ({4})."
+	}
+	"Activity Silenced"
+	{
+		"ar"		"{1} أسكت {2} (الصوت والدردشة) {3}."
+	}
+	"Activity Silenced Reason"
+	{
+		"ar"		"{1} أسكت {2} (الصوت والدردشة) {3} ({4})."
+	}
+	"Activity Unmuted"
+	{
+		"ar"		"{1} ألغى كتم صوت {2}."
+	}
+	"Activity Ungagged"
+	{
+		"ar"		"{1} ألغى منع {2} من الدردشة."
+	}
+	"Activity Unsilenced"
+	{
+		"ar"		"{1} ألغى إسكات {2}."
+	}
+	"Mute Usage"
+	{
+		"ar"		"الاستخدام: sm_mute <الهدف> [المدة] [السبب] -- المدة بالدقائق، أو 30m / 2h / 1d / 1w، و 0 للعقوبة الدائمة؛ وبدون مدة حتى قطع الاتصال"
+	}
+	"Gag Usage"
+	{
+		"ar"		"الاستخدام: sm_gag <الهدف> [المدة] [السبب]"
+	}
+	"Silence Usage"
+	{
+		"ar"		"الاستخدام: sm_silence <الهدف> [المدة] [السبب]"
+	}
+	"Unmute Usage"
+	{
+		"ar"		"الاستخدام: sm_unmute <الهدف|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"ar"		"الاستخدام: sm_ungag <الهدف|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"ar"		"الاستخدام: sm_unsilence <الهدف|steamid>"
+	}
+}

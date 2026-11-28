@@ -1,0 +1,128 @@
+// Comms_s2m: Thai phrases (th). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"th"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"th"		"ADMIN"
+	}
+	"See Console"
+	{
+		"th"		"ดูผลลัพธ์ในคอนโซลของคุณ"
+	}
+	"Nobody Punished"
+	{
+		"th"		"ไม่มีใครบนเซิร์ฟเวอร์ถูกปิดเสียงหรือห้ามแชท"
+	}
+	"No Permanent"
+	{
+		"th"		"การลงโทษถาวรต้องมีสิทธิ์ admin.comms.permanent"
+	}
+	"Database Not Ready"
+	{
+		"th"		"ฐานข้อมูลยังไม่ได้เชื่อมต่อ (ดูที่ล็อกของเซิร์ฟเวอร์): ใช้ได้เฉพาะการลงโทษที่ไม่ระบุเวลา"
+	}
+	"For Session"
+	{
+		"th"		"จนกว่าจะออกจากเซิร์ฟเวอร์"
+	}
+	"Permanently"
+	{
+		"th"		"ถาวร"
+	}
+	"For Duration"
+	{
+		"th"		"เป็นเวลา {1}"
+	}
+	"You Were Muted"
+	{
+		"th"		"คุณถูกปิดเสียง {1}"
+	}
+	"You Were Gagged"
+	{
+		"th"		"คุณถูกห้ามแชท {1}"
+	}
+	"You Were Silenced"
+	{
+		"th"		"คุณถูกปิดเสียงและห้ามแชท {1}"
+	}
+	"You Are Gagged"
+	{
+		"th"		"คุณถูกห้ามแชทอยู่ {1}"
+	}
+	"You Are Gagged Reason"
+	{
+		"th"		"คุณถูกห้ามแชทอยู่ {1}: {2}"
+	}
+	"Mute Expired"
+	{
+		"th"		"การปิดเสียงของคุณสิ้นสุดแล้ว"
+	}
+	"Gag Expired"
+	{
+		"th"		"การห้ามแชทของคุณสิ้นสุดแล้ว"
+	}
+	"Activity Muted"
+	{
+		"th"		"{1} ปิดเสียง {2} {3}"
+	}
+	"Activity Muted Reason"
+	{
+		"th"		"{1} ปิดเสียง {2} {3} ({4})"
+	}
+	"Activity Gagged"
+	{
+		"th"		"{1} ห้ามแชท {2} {3}"
+	}
+	"Activity Gagged Reason"
+	{
+		"th"		"{1} ห้ามแชท {2} {3} ({4})"
+	}
+	"Activity Silenced"
+	{
+		"th"		"{1} ปิดเสียงและห้ามแชท {2} {3}"
+	}
+	"Activity Silenced Reason"
+	{
+		"th"		"{1} ปิดเสียงและห้ามแชท {2} {3} ({4})"
+	}
+	"Activity Unmuted"
+	{
+		"th"		"{1} ยกเลิกการปิดเสียง {2}"
+	}
+	"Activity Ungagged"
+	{
+		"th"		"{1} ยกเลิกการห้ามแชท {2}"
+	}
+	"Activity Unsilenced"
+	{
+		"th"		"{1} ยกเลิกการปิดเสียงและห้ามแชท {2}"
+	}
+	"Mute Usage"
+	{
+		"th"		"วิธีใช้: sm_mute <เป้าหมาย> [เวลา] [เหตุผล] -- เวลาเป็นนาที หรือ 30m / 2h / 1d / 1w, 0 คือถาวร, ไม่ระบุเวลาคือจนกว่าจะออกจากเซิร์ฟเวอร์"
+	}
+	"Gag Usage"
+	{
+		"th"		"วิธีใช้: sm_gag <เป้าหมาย> [เวลา] [เหตุผล]"
+	}
+	"Silence Usage"
+	{
+		"th"		"วิธีใช้: sm_silence <เป้าหมาย> [เวลา] [เหตุผล]"
+	}
+	"Unmute Usage"
+	{
+		"th"		"วิธีใช้: sm_unmute <เป้าหมาย|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"th"		"วิธีใช้: sm_ungag <เป้าหมาย|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"th"		"วิธีใช้: sm_unsilence <เป้าหมาย|steamid>"
+	}
+}

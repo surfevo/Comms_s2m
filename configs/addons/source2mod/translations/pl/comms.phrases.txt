@@ -1,0 +1,128 @@
+// Comms_s2m: Polish phrases (pl). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"pl"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"pl"		"ADMIN"
+	}
+	"See Console"
+	{
+		"pl"		"Wynik znajdziesz w konsoli."
+	}
+	"Nobody Punished"
+	{
+		"pl"		"Nikt na serwerze nie ma muta ani gaga."
+	}
+	"No Permanent"
+	{
+		"pl"		"Kara na zawsze wymaga uprawnienia admin.comms.permanent."
+	}
+	"Database Not Ready"
+	{
+		"pl"		"Baza danych nie jest połączona (zobacz log serwera): działają tylko kary bez czasu."
+	}
+	"For Session"
+	{
+		"pl"		"do rozłączenia"
+	}
+	"Permanently"
+	{
+		"pl"		"na zawsze"
+	}
+	"For Duration"
+	{
+		"pl"		"na {1}"
+	}
+	"You Were Muted"
+	{
+		"pl"		"Dostałeś muta {1}."
+	}
+	"You Were Gagged"
+	{
+		"pl"		"Dostałeś gaga {1}."
+	}
+	"You Were Silenced"
+	{
+		"pl"		"Dostałeś pełną blokadę (głos i czat) {1}."
+	}
+	"You Are Gagged"
+	{
+		"pl"		"Masz gaga {1}."
+	}
+	"You Are Gagged Reason"
+	{
+		"pl"		"Masz gaga {1}: {2}"
+	}
+	"Mute Expired"
+	{
+		"pl"		"Twój mute się skończył."
+	}
+	"Gag Expired"
+	{
+		"pl"		"Twój gag się skończył."
+	}
+	"Activity Muted"
+	{
+		"pl"		"{1} dał muta graczowi {2} {3}."
+	}
+	"Activity Muted Reason"
+	{
+		"pl"		"{1} dał muta graczowi {2} {3} ({4})."
+	}
+	"Activity Gagged"
+	{
+		"pl"		"{1} dał gaga graczowi {2} {3}."
+	}
+	"Activity Gagged Reason"
+	{
+		"pl"		"{1} dał gaga graczowi {2} {3} ({4})."
+	}
+	"Activity Silenced"
+	{
+		"pl"		"{1} zablokował głos i czat graczowi {2} {3}."
+	}
+	"Activity Silenced Reason"
+	{
+		"pl"		"{1} zablokował głos i czat graczowi {2} {3} ({4})."
+	}
+	"Activity Unmuted"
+	{
+		"pl"		"{1} zdjął muta graczowi {2}."
+	}
+	"Activity Ungagged"
+	{
+		"pl"		"{1} zdjął gaga graczowi {2}."
+	}
+	"Activity Unsilenced"
+	{
+		"pl"		"{1} zdjął blokadę głosu i czatu graczowi {2}."
+	}
+	"Mute Usage"
+	{
+		"pl"		"Użycie: sm_mute <cel> [czas] [powód] -- czas w minutach, albo 30m / 2h / 1d / 1w, 0 na zawsze; bez czasu do rozłączenia"
+	}
+	"Gag Usage"
+	{
+		"pl"		"Użycie: sm_gag <cel> [czas] [powód]"
+	}
+	"Silence Usage"
+	{
+		"pl"		"Użycie: sm_silence <cel> [czas] [powód]"
+	}
+	"Unmute Usage"
+	{
+		"pl"		"Użycie: sm_unmute <cel|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"pl"		"Użycie: sm_ungag <cel|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"pl"		"Użycie: sm_unsilence <cel|steamid>"
+	}
+}

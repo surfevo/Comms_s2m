@@ -1,0 +1,128 @@
+// Comms_s2m: Vietnamese phrases (vi). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"vi"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"vi"		"ADMIN"
+	}
+	"See Console"
+	{
+		"vi"		"Xem kết quả trong console của bạn."
+	}
+	"Nobody Punished"
+	{
+		"vi"		"Không có ai trên server bị mute hoặc gag."
+	}
+	"No Permanent"
+	{
+		"vi"		"Hình phạt vĩnh viễn cần quyền admin.comms.permanent."
+	}
+	"Database Not Ready"
+	{
+		"vi"		"Cơ sở dữ liệu chưa được kết nối (xem log server): chỉ các hình phạt không có thời gian mới hoạt động."
+	}
+	"For Session"
+	{
+		"vi"		"cho đến khi thoát"
+	}
+	"Permanently"
+	{
+		"vi"		"vĩnh viễn"
+	}
+	"For Duration"
+	{
+		"vi"		"trong {1}"
+	}
+	"You Were Muted"
+	{
+		"vi"		"Bạn đã bị mute {1}."
+	}
+	"You Were Gagged"
+	{
+		"vi"		"Bạn đã bị gag {1}."
+	}
+	"You Were Silenced"
+	{
+		"vi"		"Bạn đã bị silence (giọng nói và chat) {1}."
+	}
+	"You Are Gagged"
+	{
+		"vi"		"Bạn đang bị gag {1}."
+	}
+	"You Are Gagged Reason"
+	{
+		"vi"		"Bạn đang bị gag {1}: {2}"
+	}
+	"Mute Expired"
+	{
+		"vi"		"Lệnh mute của bạn đã hết."
+	}
+	"Gag Expired"
+	{
+		"vi"		"Lệnh gag của bạn đã hết."
+	}
+	"Activity Muted"
+	{
+		"vi"		"{1} đã mute {2} {3}."
+	}
+	"Activity Muted Reason"
+	{
+		"vi"		"{1} đã mute {2} {3} ({4})."
+	}
+	"Activity Gagged"
+	{
+		"vi"		"{1} đã gag {2} {3}."
+	}
+	"Activity Gagged Reason"
+	{
+		"vi"		"{1} đã gag {2} {3} ({4})."
+	}
+	"Activity Silenced"
+	{
+		"vi"		"{1} đã silence {2} {3}."
+	}
+	"Activity Silenced Reason"
+	{
+		"vi"		"{1} đã silence {2} {3} ({4})."
+	}
+	"Activity Unmuted"
+	{
+		"vi"		"{1} đã gỡ mute cho {2}."
+	}
+	"Activity Ungagged"
+	{
+		"vi"		"{1} đã gỡ gag cho {2}."
+	}
+	"Activity Unsilenced"
+	{
+		"vi"		"{1} đã gỡ silence cho {2}."
+	}
+	"Mute Usage"
+	{
+		"vi"		"Cách dùng: sm_mute <mục tiêu> [thời gian] [lý do] -- thời gian tính bằng phút, hoặc 30m / 2h / 1d / 1w, 0 là vĩnh viễn; không có thời gian thì đến khi thoát"
+	}
+	"Gag Usage"
+	{
+		"vi"		"Cách dùng: sm_gag <mục tiêu> [thời gian] [lý do]"
+	}
+	"Silence Usage"
+	{
+		"vi"		"Cách dùng: sm_silence <mục tiêu> [thời gian] [lý do]"
+	}
+	"Unmute Usage"
+	{
+		"vi"		"Cách dùng: sm_unmute <mục tiêu|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"vi"		"Cách dùng: sm_ungag <mục tiêu|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"vi"		"Cách dùng: sm_unsilence <mục tiêu|steamid>"
+	}
+}

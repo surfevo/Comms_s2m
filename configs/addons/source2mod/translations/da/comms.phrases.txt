@@ -1,0 +1,128 @@
+// Comms_s2m: Danish phrases (da). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"da"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"da"		"ADMIN"
+	}
+	"See Console"
+	{
+		"da"		"Se resultatet i din konsol."
+	}
+	"Nobody Punished"
+	{
+		"da"		"Ingen på serveren har mute eller gag."
+	}
+	"No Permanent"
+	{
+		"da"		"En permanent straf kræver tilladelsen admin.comms.permanent."
+	}
+	"Database Not Ready"
+	{
+		"da"		"Databasen er ikke forbundet (se serverloggen): kun straffe uden tid virker."
+	}
+	"For Session"
+	{
+		"da"		"indtil frakobling"
+	}
+	"Permanently"
+	{
+		"da"		"permanent"
+	}
+	"For Duration"
+	{
+		"da"		"i {1}"
+	}
+	"You Were Muted"
+	{
+		"da"		"Du fik mute {1}."
+	}
+	"You Were Gagged"
+	{
+		"da"		"Du fik gag {1}."
+	}
+	"You Were Silenced"
+	{
+		"da"		"Du fik silence (stemme og chat) {1}."
+	}
+	"You Are Gagged"
+	{
+		"da"		"Du har gag {1}."
+	}
+	"You Are Gagged Reason"
+	{
+		"da"		"Du har gag {1}: {2}"
+	}
+	"Mute Expired"
+	{
+		"da"		"Din mute er slut."
+	}
+	"Gag Expired"
+	{
+		"da"		"Din gag er slut."
+	}
+	"Activity Muted"
+	{
+		"da"		"{1} gav {2} mute {3}."
+	}
+	"Activity Muted Reason"
+	{
+		"da"		"{1} gav {2} mute {3} ({4})."
+	}
+	"Activity Gagged"
+	{
+		"da"		"{1} gav {2} gag {3}."
+	}
+	"Activity Gagged Reason"
+	{
+		"da"		"{1} gav {2} gag {3} ({4})."
+	}
+	"Activity Silenced"
+	{
+		"da"		"{1} gav {2} silence {3}."
+	}
+	"Activity Silenced Reason"
+	{
+		"da"		"{1} gav {2} silence {3} ({4})."
+	}
+	"Activity Unmuted"
+	{
+		"da"		"{1} fjernede mute fra {2}."
+	}
+	"Activity Ungagged"
+	{
+		"da"		"{1} fjernede gag fra {2}."
+	}
+	"Activity Unsilenced"
+	{
+		"da"		"{1} fjernede silence fra {2}."
+	}
+	"Mute Usage"
+	{
+		"da"		"Brug: sm_mute <mål> [tid] [grund] -- tid i minutter, eller 30m / 2h / 1d / 1w, 0 for permanent; uden tid indtil frakobling"
+	}
+	"Gag Usage"
+	{
+		"da"		"Brug: sm_gag <mål> [tid] [grund]"
+	}
+	"Silence Usage"
+	{
+		"da"		"Brug: sm_silence <mål> [tid] [grund]"
+	}
+	"Unmute Usage"
+	{
+		"da"		"Brug: sm_unmute <mål|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"da"		"Brug: sm_ungag <mål|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"da"		"Brug: sm_unsilence <mål|steamid>"
+	}
+}

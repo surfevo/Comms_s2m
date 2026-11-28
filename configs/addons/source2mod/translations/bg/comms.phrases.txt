@@ -1,0 +1,128 @@
+// Comms_s2m: Bulgarian phrases (bg). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"bg"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"bg"		"ADMIN"
+	}
+	"See Console"
+	{
+		"bg"		"Резултатът е в конзолата."
+	}
+	"Nobody Punished"
+	{
+		"bg"		"Никой на сървъра няма мют или гаг."
+	}
+	"No Permanent"
+	{
+		"bg"		"Наказание завинаги изисква правото admin.comms.permanent."
+	}
+	"Database Not Ready"
+	{
+		"bg"		"Базата данни не е свързана (виж лога на сървъра): работят само наказания без време."
+	}
+	"For Session"
+	{
+		"bg"		"до излизане от сървъра"
+	}
+	"Permanently"
+	{
+		"bg"		"завинаги"
+	}
+	"For Duration"
+	{
+		"bg"		"за {1}"
+	}
+	"You Were Muted"
+	{
+		"bg"		"Получи мют {1}."
+	}
+	"You Were Gagged"
+	{
+		"bg"		"Получи гаг {1}."
+	}
+	"You Were Silenced"
+	{
+		"bg"		"Получи пълна блокировка (глас и чат) {1}."
+	}
+	"You Are Gagged"
+	{
+		"bg"		"Имаш гаг {1}."
+	}
+	"You Are Gagged Reason"
+	{
+		"bg"		"Имаш гаг {1}: {2}"
+	}
+	"Mute Expired"
+	{
+		"bg"		"Мютът ти изтече."
+	}
+	"Gag Expired"
+	{
+		"bg"		"Гагът ти изтече."
+	}
+	"Activity Muted"
+	{
+		"bg"		"{1} даде мют на {2} {3}."
+	}
+	"Activity Muted Reason"
+	{
+		"bg"		"{1} даде мют на {2} {3} ({4})."
+	}
+	"Activity Gagged"
+	{
+		"bg"		"{1} даде гаг на {2} {3}."
+	}
+	"Activity Gagged Reason"
+	{
+		"bg"		"{1} даде гаг на {2} {3} ({4})."
+	}
+	"Activity Silenced"
+	{
+		"bg"		"{1} блокира гласа и чата на {2} {3}."
+	}
+	"Activity Silenced Reason"
+	{
+		"bg"		"{1} блокира гласа и чата на {2} {3} ({4})."
+	}
+	"Activity Unmuted"
+	{
+		"bg"		"{1} махна мюта на {2}."
+	}
+	"Activity Ungagged"
+	{
+		"bg"		"{1} махна гага на {2}."
+	}
+	"Activity Unsilenced"
+	{
+		"bg"		"{1} махна блокировката на гласа и чата на {2}."
+	}
+	"Mute Usage"
+	{
+		"bg"		"Употреба: sm_mute <цел> [време] [причина] -- време в минути, или 30m / 2h / 1d / 1w, 0 завинаги; без време до излизане от сървъра"
+	}
+	"Gag Usage"
+	{
+		"bg"		"Употреба: sm_gag <цел> [време] [причина]"
+	}
+	"Silence Usage"
+	{
+		"bg"		"Употреба: sm_silence <цел> [време] [причина]"
+	}
+	"Unmute Usage"
+	{
+		"bg"		"Употреба: sm_unmute <цел|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"bg"		"Употреба: sm_ungag <цел|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"bg"		"Употреба: sm_unsilence <цел|steamid>"
+	}
+}

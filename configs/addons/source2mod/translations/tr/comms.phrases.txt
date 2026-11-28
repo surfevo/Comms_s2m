@@ -1,0 +1,128 @@
+// Comms_s2m: Turkish phrases (tr). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"tr"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"tr"		"ADMIN"
+	}
+	"See Console"
+	{
+		"tr"		"Çıktı için konsoluna bak."
+	}
+	"Nobody Punished"
+	{
+		"tr"		"Sunucuda sesi veya sohbeti kapatılmış kimse yok."
+	}
+	"No Permanent"
+	{
+		"tr"		"Kalıcı ceza için admin.comms.permanent yetkisi gerekir."
+	}
+	"Database Not Ready"
+	{
+		"tr"		"Veritabanı bağlı değil (sunucu günlüğüne bak): yalnızca süre verilmeyen cezalar çalışır."
+	}
+	"For Session"
+	{
+		"tr"		"bağlantı kesilene kadar"
+	}
+	"Permanently"
+	{
+		"tr"		"kalıcı olarak"
+	}
+	"For Duration"
+	{
+		"tr"		"{1} süreyle"
+	}
+	"You Were Muted"
+	{
+		"tr"		"Sesin {1} kapatıldı."
+	}
+	"You Were Gagged"
+	{
+		"tr"		"Sohbetin {1} kapatıldı."
+	}
+	"You Were Silenced"
+	{
+		"tr"		"Sesin ve sohbetin {1} kapatıldı."
+	}
+	"You Are Gagged"
+	{
+		"tr"		"Sohbetin {1} kapalı."
+	}
+	"You Are Gagged Reason"
+	{
+		"tr"		"Sohbetin {1} kapalı: {2}"
+	}
+	"Mute Expired"
+	{
+		"tr"		"Ses cezan sona erdi."
+	}
+	"Gag Expired"
+	{
+		"tr"		"Sohbet cezan sona erdi."
+	}
+	"Activity Muted"
+	{
+		"tr"		"{1}, {2} adlı oyuncunun sesini {3} kapattı."
+	}
+	"Activity Muted Reason"
+	{
+		"tr"		"{1}, {2} adlı oyuncunun sesini {3} kapattı ({4})."
+	}
+	"Activity Gagged"
+	{
+		"tr"		"{1}, {2} adlı oyuncunun sohbetini {3} kapattı."
+	}
+	"Activity Gagged Reason"
+	{
+		"tr"		"{1}, {2} adlı oyuncunun sohbetini {3} kapattı ({4})."
+	}
+	"Activity Silenced"
+	{
+		"tr"		"{1}, {2} adlı oyuncunun sesini ve sohbetini {3} kapattı."
+	}
+	"Activity Silenced Reason"
+	{
+		"tr"		"{1}, {2} adlı oyuncunun sesini ve sohbetini {3} kapattı ({4})."
+	}
+	"Activity Unmuted"
+	{
+		"tr"		"{1}, {2} adlı oyuncunun sesini açtı."
+	}
+	"Activity Ungagged"
+	{
+		"tr"		"{1}, {2} adlı oyuncunun sohbetini açtı."
+	}
+	"Activity Unsilenced"
+	{
+		"tr"		"{1}, {2} adlı oyuncunun sesini ve sohbetini açtı."
+	}
+	"Mute Usage"
+	{
+		"tr"		"Kullanım: sm_mute <hedef> [süre] [sebep] -- süre dakika olarak veya 30m / 2h / 1d / 1w, kalıcı için 0; süre yoksa bağlantı kesilene kadar"
+	}
+	"Gag Usage"
+	{
+		"tr"		"Kullanım: sm_gag <hedef> [süre] [sebep]"
+	}
+	"Silence Usage"
+	{
+		"tr"		"Kullanım: sm_silence <hedef> [süre] [sebep]"
+	}
+	"Unmute Usage"
+	{
+		"tr"		"Kullanım: sm_unmute <hedef|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"tr"		"Kullanım: sm_ungag <hedef|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"tr"		"Kullanım: sm_unsilence <hedef|steamid>"
+	}
+}

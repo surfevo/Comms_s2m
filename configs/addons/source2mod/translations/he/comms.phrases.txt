@@ -1,0 +1,128 @@
+// Comms_s2m: Hebrew phrases (he). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"he"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"he"		"ADMIN"
+	}
+	"See Console"
+	{
+		"he"		"הפלט נמצא בקונסולה שלך."
+	}
+	"Nobody Punished"
+	{
+		"he"		"אף אחד בשרת לא מושתק או חסום בצ'אט."
+	}
+	"No Permanent"
+	{
+		"he"		"עונש לצמיתות דורש את ההרשאה admin.comms.permanent."
+	}
+	"Database Not Ready"
+	{
+		"he"		"מסד הנתונים אינו מחובר (ראה את יומן השרת): רק עונשים ללא זמן עובדים."
+	}
+	"For Session"
+	{
+		"he"		"עד להתנתקות"
+	}
+	"Permanently"
+	{
+		"he"		"לצמיתות"
+	}
+	"For Duration"
+	{
+		"he"		"למשך {1}"
+	}
+	"You Were Muted"
+	{
+		"he"		"הושתקת {1}."
+	}
+	"You Were Gagged"
+	{
+		"he"		"נחסמת בצ'אט {1}."
+	}
+	"You Were Silenced"
+	{
+		"he"		"הושתקת לגמרי (קול וצ'אט) {1}."
+	}
+	"You Are Gagged"
+	{
+		"he"		"אתה חסום בצ'אט {1}."
+	}
+	"You Are Gagged Reason"
+	{
+		"he"		"אתה חסום בצ'אט {1}: {2}"
+	}
+	"Mute Expired"
+	{
+		"he"		"ההשתקה שלך הסתיימה."
+	}
+	"Gag Expired"
+	{
+		"he"		"החסימה שלך בצ'אט הסתיימה."
+	}
+	"Activity Muted"
+	{
+		"he"		"{1} השתיק את {2} {3}."
+	}
+	"Activity Muted Reason"
+	{
+		"he"		"{1} השתיק את {2} {3} ({4})."
+	}
+	"Activity Gagged"
+	{
+		"he"		"{1} חסם את {2} בצ'אט {3}."
+	}
+	"Activity Gagged Reason"
+	{
+		"he"		"{1} חסם את {2} בצ'אט {3} ({4})."
+	}
+	"Activity Silenced"
+	{
+		"he"		"{1} השתיק לגמרי את {2} {3}."
+	}
+	"Activity Silenced Reason"
+	{
+		"he"		"{1} השתיק לגמרי את {2} {3} ({4})."
+	}
+	"Activity Unmuted"
+	{
+		"he"		"{1} ביטל את ההשתקה של {2}."
+	}
+	"Activity Ungagged"
+	{
+		"he"		"{1} ביטל את החסימה בצ'אט של {2}."
+	}
+	"Activity Unsilenced"
+	{
+		"he"		"{1} ביטל את ההשתקה המלאה של {2}."
+	}
+	"Mute Usage"
+	{
+		"he"		"שימוש: sm_mute <מטרה> [זמן] [סיבה] -- זמן בדקות, או 30m / 2h / 1d / 1w, 0 לצמיתות; ללא זמן עד להתנתקות"
+	}
+	"Gag Usage"
+	{
+		"he"		"שימוש: sm_gag <מטרה> [זמן] [סיבה]"
+	}
+	"Silence Usage"
+	{
+		"he"		"שימוש: sm_silence <מטרה> [זמן] [סיבה]"
+	}
+	"Unmute Usage"
+	{
+		"he"		"שימוש: sm_unmute <מטרה|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"he"		"שימוש: sm_ungag <מטרה|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"he"		"שימוש: sm_unsilence <מטרה|steamid>"
+	}
+}

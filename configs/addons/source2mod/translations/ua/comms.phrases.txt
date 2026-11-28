@@ -1,0 +1,128 @@
+// Comms_s2m: Ukrainian phrases (ua). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"ua"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"ua"		"ADMIN"
+	}
+	"See Console"
+	{
+		"ua"		"Результат дивись у консолі."
+	}
+	"Nobody Punished"
+	{
+		"ua"		"На сервері ні в кого немає муту чи гагу."
+	}
+	"No Permanent"
+	{
+		"ua"		"Для покарання назавжди потрібен дозвіл admin.comms.permanent."
+	}
+	"Database Not Ready"
+	{
+		"ua"		"База даних не підключена (див. лог сервера): працюють лише покарання без терміну."
+	}
+	"For Session"
+	{
+		"ua"		"до відключення"
+	}
+	"Permanently"
+	{
+		"ua"		"назавжди"
+	}
+	"For Duration"
+	{
+		"ua"		"на {1}"
+	}
+	"You Were Muted"
+	{
+		"ua"		"Ти отримав мут {1}."
+	}
+	"You Were Gagged"
+	{
+		"ua"		"Ти отримав гаг {1}."
+	}
+	"You Were Silenced"
+	{
+		"ua"		"Ти отримав повне блокування (голос і чат) {1}."
+	}
+	"You Are Gagged"
+	{
+		"ua"		"У тебе гаг {1}."
+	}
+	"You Are Gagged Reason"
+	{
+		"ua"		"У тебе гаг {1}: {2}"
+	}
+	"Mute Expired"
+	{
+		"ua"		"Твій мут закінчився."
+	}
+	"Gag Expired"
+	{
+		"ua"		"Твій гаг закінчився."
+	}
+	"Activity Muted"
+	{
+		"ua"		"{1} видав мут гравцю {2} {3}."
+	}
+	"Activity Muted Reason"
+	{
+		"ua"		"{1} видав мут гравцю {2} {3} ({4})."
+	}
+	"Activity Gagged"
+	{
+		"ua"		"{1} видав гаг гравцю {2} {3}."
+	}
+	"Activity Gagged Reason"
+	{
+		"ua"		"{1} видав гаг гравцю {2} {3} ({4})."
+	}
+	"Activity Silenced"
+	{
+		"ua"		"{1} заблокував голос і чат гравцю {2} {3}."
+	}
+	"Activity Silenced Reason"
+	{
+		"ua"		"{1} заблокував голос і чат гравцю {2} {3} ({4})."
+	}
+	"Activity Unmuted"
+	{
+		"ua"		"{1} зняв мут з гравця {2}."
+	}
+	"Activity Ungagged"
+	{
+		"ua"		"{1} зняв гаг з гравця {2}."
+	}
+	"Activity Unsilenced"
+	{
+		"ua"		"{1} зняв блокування голосу й чату з гравця {2}."
+	}
+	"Mute Usage"
+	{
+		"ua"		"Використання: sm_mute <ціль> [час] [причина] -- час у хвилинах, або 30m / 2h / 1d / 1w, 0 назавжди; без часу до відключення"
+	}
+	"Gag Usage"
+	{
+		"ua"		"Використання: sm_gag <ціль> [час] [причина]"
+	}
+	"Silence Usage"
+	{
+		"ua"		"Використання: sm_silence <ціль> [час] [причина]"
+	}
+	"Unmute Usage"
+	{
+		"ua"		"Використання: sm_unmute <ціль|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"ua"		"Використання: sm_ungag <ціль|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"ua"		"Використання: sm_unsilence <ціль|steamid>"
+	}
+}

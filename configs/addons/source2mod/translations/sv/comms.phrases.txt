@@ -1,0 +1,128 @@
+// Comms_s2m: Swedish phrases (sv). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"sv"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"sv"		"ADMIN"
+	}
+	"See Console"
+	{
+		"sv"		"Se resultatet i din konsol."
+	}
+	"Nobody Punished"
+	{
+		"sv"		"Ingen på servern är mutad eller gaggad."
+	}
+	"No Permanent"
+	{
+		"sv"		"Ett permanent straff kräver behörigheten admin.comms.permanent."
+	}
+	"Database Not Ready"
+	{
+		"sv"		"Databasen är inte ansluten (se serverloggen): bara straff utan tid fungerar."
+	}
+	"For Session"
+	{
+		"sv"		"tills frånkoppling"
+	}
+	"Permanently"
+	{
+		"sv"		"permanent"
+	}
+	"For Duration"
+	{
+		"sv"		"i {1}"
+	}
+	"You Were Muted"
+	{
+		"sv"		"Du blev mutad {1}."
+	}
+	"You Were Gagged"
+	{
+		"sv"		"Du blev gaggad {1}."
+	}
+	"You Were Silenced"
+	{
+		"sv"		"Du blev tystad (röst och chatt) {1}."
+	}
+	"You Are Gagged"
+	{
+		"sv"		"Du är gaggad {1}."
+	}
+	"You Are Gagged Reason"
+	{
+		"sv"		"Du är gaggad {1}: {2}"
+	}
+	"Mute Expired"
+	{
+		"sv"		"Din mute är slut."
+	}
+	"Gag Expired"
+	{
+		"sv"		"Din gag är slut."
+	}
+	"Activity Muted"
+	{
+		"sv"		"{1} mutade {2} {3}."
+	}
+	"Activity Muted Reason"
+	{
+		"sv"		"{1} mutade {2} {3} ({4})."
+	}
+	"Activity Gagged"
+	{
+		"sv"		"{1} gaggade {2} {3}."
+	}
+	"Activity Gagged Reason"
+	{
+		"sv"		"{1} gaggade {2} {3} ({4})."
+	}
+	"Activity Silenced"
+	{
+		"sv"		"{1} tystade {2} {3}."
+	}
+	"Activity Silenced Reason"
+	{
+		"sv"		"{1} tystade {2} {3} ({4})."
+	}
+	"Activity Unmuted"
+	{
+		"sv"		"{1} tog bort mute för {2}."
+	}
+	"Activity Ungagged"
+	{
+		"sv"		"{1} tog bort gag för {2}."
+	}
+	"Activity Unsilenced"
+	{
+		"sv"		"{1} hävde tystnaden för {2}."
+	}
+	"Mute Usage"
+	{
+		"sv"		"Användning: sm_mute <mål> [tid] [anledning] -- tid i minuter, eller 30m / 2h / 1d / 1w, 0 för permanent; utan tid tills frånkoppling"
+	}
+	"Gag Usage"
+	{
+		"sv"		"Användning: sm_gag <mål> [tid] [anledning]"
+	}
+	"Silence Usage"
+	{
+		"sv"		"Användning: sm_silence <mål> [tid] [anledning]"
+	}
+	"Unmute Usage"
+	{
+		"sv"		"Användning: sm_unmute <mål|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"sv"		"Användning: sm_ungag <mål|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"sv"		"Användning: sm_unsilence <mål|steamid>"
+	}
+}

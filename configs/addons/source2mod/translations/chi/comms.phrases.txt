@@ -1,0 +1,128 @@
+// Comms_s2m: Simplified Chinese phrases (chi). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"chi"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"chi"		"ADMIN"
+	}
+	"See Console"
+	{
+		"chi"		"请在控制台查看输出。"
+	}
+	"Nobody Punished"
+	{
+		"chi"		"服务器上没有人被禁麦或禁言。"
+	}
+	"No Permanent"
+	{
+		"chi"		"永久处罚需要 admin.comms.permanent 权限。"
+	}
+	"Database Not Ready"
+	{
+		"chi"		"数据库未连接（请查看服务器日志）：只有不带时间的处罚可用。"
+	}
+	"For Session"
+	{
+		"chi"		"直到断开连接"
+	}
+	"Permanently"
+	{
+		"chi"		"永久"
+	}
+	"For Duration"
+	{
+		"chi"		"时长 {1}"
+	}
+	"You Were Muted"
+	{
+		"chi"		"你已被禁麦（{1}）。"
+	}
+	"You Were Gagged"
+	{
+		"chi"		"你已被禁言（{1}）。"
+	}
+	"You Were Silenced"
+	{
+		"chi"		"你已被禁麦并禁言（{1}）。"
+	}
+	"You Are Gagged"
+	{
+		"chi"		"你正处于禁言状态（{1}）。"
+	}
+	"You Are Gagged Reason"
+	{
+		"chi"		"你正处于禁言状态（{1}）：{2}"
+	}
+	"Mute Expired"
+	{
+		"chi"		"你的禁麦已结束。"
+	}
+	"Gag Expired"
+	{
+		"chi"		"你的禁言已结束。"
+	}
+	"Activity Muted"
+	{
+		"chi"		"{1} 禁麦了 {2}（{3}）。"
+	}
+	"Activity Muted Reason"
+	{
+		"chi"		"{1} 禁麦了 {2}（{3}），原因：{4}。"
+	}
+	"Activity Gagged"
+	{
+		"chi"		"{1} 禁言了 {2}（{3}）。"
+	}
+	"Activity Gagged Reason"
+	{
+		"chi"		"{1} 禁言了 {2}（{3}），原因：{4}。"
+	}
+	"Activity Silenced"
+	{
+		"chi"		"{1} 对 {2} 禁麦并禁言（{3}）。"
+	}
+	"Activity Silenced Reason"
+	{
+		"chi"		"{1} 对 {2} 禁麦并禁言（{3}），原因：{4}。"
+	}
+	"Activity Unmuted"
+	{
+		"chi"		"{1} 解除了 {2} 的禁麦。"
+	}
+	"Activity Ungagged"
+	{
+		"chi"		"{1} 解除了 {2} 的禁言。"
+	}
+	"Activity Unsilenced"
+	{
+		"chi"		"{1} 解除了 {2} 的禁麦和禁言。"
+	}
+	"Mute Usage"
+	{
+		"chi"		"用法: sm_mute <目标> [时间] [原因] -- 时间以分钟为单位，或 30m / 2h / 1d / 1w，0 为永久；不填时间则直到断开连接"
+	}
+	"Gag Usage"
+	{
+		"chi"		"用法: sm_gag <目标> [时间] [原因]"
+	}
+	"Silence Usage"
+	{
+		"chi"		"用法: sm_silence <目标> [时间] [原因]"
+	}
+	"Unmute Usage"
+	{
+		"chi"		"用法: sm_unmute <目标|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"chi"		"用法: sm_ungag <目标|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"chi"		"用法: sm_unsilence <目标|steamid>"
+	}
+}

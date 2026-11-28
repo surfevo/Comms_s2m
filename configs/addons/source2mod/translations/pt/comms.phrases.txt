@@ -1,0 +1,128 @@
+// Comms_s2m: Brazilian Portuguese phrases (pt). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"pt"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"pt"		"ADMIN"
+	}
+	"See Console"
+	{
+		"pt"		"Veja o resultado no seu console."
+	}
+	"Nobody Punished"
+	{
+		"pt"		"Ninguém no servidor está mutado ou com o chat bloqueado."
+	}
+	"No Permanent"
+	{
+		"pt"		"Uma punição permanente precisa da permissão admin.comms.permanent."
+	}
+	"Database Not Ready"
+	{
+		"pt"		"O banco de dados não está conectado (veja o log do servidor): só funcionam punições sem tempo."
+	}
+	"For Session"
+	{
+		"pt"		"até a desconexão"
+	}
+	"Permanently"
+	{
+		"pt"		"permanentemente"
+	}
+	"For Duration"
+	{
+		"pt"		"por {1}"
+	}
+	"You Were Muted"
+	{
+		"pt"		"Você foi mutado {1}."
+	}
+	"You Were Gagged"
+	{
+		"pt"		"Seu chat foi bloqueado {1}."
+	}
+	"You Were Silenced"
+	{
+		"pt"		"Você foi silenciado (voz e chat) {1}."
+	}
+	"You Are Gagged"
+	{
+		"pt"		"Seu chat está bloqueado {1}."
+	}
+	"You Are Gagged Reason"
+	{
+		"pt"		"Seu chat está bloqueado {1}: {2}"
+	}
+	"Mute Expired"
+	{
+		"pt"		"Seu mute acabou."
+	}
+	"Gag Expired"
+	{
+		"pt"		"O bloqueio do seu chat acabou."
+	}
+	"Activity Muted"
+	{
+		"pt"		"{1} mutou {2} {3}."
+	}
+	"Activity Muted Reason"
+	{
+		"pt"		"{1} mutou {2} {3} ({4})."
+	}
+	"Activity Gagged"
+	{
+		"pt"		"{1} bloqueou o chat de {2} {3}."
+	}
+	"Activity Gagged Reason"
+	{
+		"pt"		"{1} bloqueou o chat de {2} {3} ({4})."
+	}
+	"Activity Silenced"
+	{
+		"pt"		"{1} silenciou {2} {3}."
+	}
+	"Activity Silenced Reason"
+	{
+		"pt"		"{1} silenciou {2} {3} ({4})."
+	}
+	"Activity Unmuted"
+	{
+		"pt"		"{1} desmutou {2}."
+	}
+	"Activity Ungagged"
+	{
+		"pt"		"{1} desbloqueou o chat de {2}."
+	}
+	"Activity Unsilenced"
+	{
+		"pt"		"{1} removeu o silêncio de {2}."
+	}
+	"Mute Usage"
+	{
+		"pt"		"Uso: sm_mute <alvo> [tempo] [motivo] -- tempo em minutos, ou 30m / 2h / 1d / 1w, 0 para sempre; sem tempo até a desconexão"
+	}
+	"Gag Usage"
+	{
+		"pt"		"Uso: sm_gag <alvo> [tempo] [motivo]"
+	}
+	"Silence Usage"
+	{
+		"pt"		"Uso: sm_silence <alvo> [tempo] [motivo]"
+	}
+	"Unmute Usage"
+	{
+		"pt"		"Uso: sm_unmute <alvo|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"pt"		"Uso: sm_ungag <alvo|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"pt"		"Uso: sm_unsilence <alvo|steamid>"
+	}
+}

@@ -1,0 +1,128 @@
+// Comms_s2m: Spanish phrases (es). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"es"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"es"		"ADMIN"
+	}
+	"See Console"
+	{
+		"es"		"Mira tu consola para ver el resultado."
+	}
+	"Nobody Punished"
+	{
+		"es"		"Nadie en el servidor tiene el micrófono silenciado ni el chat bloqueado."
+	}
+	"No Permanent"
+	{
+		"es"		"Una sanción permanente requiere el permiso admin.comms.permanent."
+	}
+	"Database Not Ready"
+	{
+		"es"		"La base de datos no está conectada (mira el log del servidor): solo funcionan las sanciones sin tiempo."
+	}
+	"For Session"
+	{
+		"es"		"hasta la desconexión"
+	}
+	"Permanently"
+	{
+		"es"		"permanentemente"
+	}
+	"For Duration"
+	{
+		"es"		"por {1}"
+	}
+	"You Were Muted"
+	{
+		"es"		"Te han silenciado el micrófono {1}."
+	}
+	"You Were Gagged"
+	{
+		"es"		"Te han bloqueado el chat {1}."
+	}
+	"You Were Silenced"
+	{
+		"es"		"Te han silenciado por completo (voz y chat) {1}."
+	}
+	"You Are Gagged"
+	{
+		"es"		"Tienes el chat bloqueado {1}."
+	}
+	"You Are Gagged Reason"
+	{
+		"es"		"Tienes el chat bloqueado {1}: {2}"
+	}
+	"Mute Expired"
+	{
+		"es"		"Ya no tienes el micrófono silenciado."
+	}
+	"Gag Expired"
+	{
+		"es"		"Ya no tienes el chat bloqueado."
+	}
+	"Activity Muted"
+	{
+		"es"		"{1} silenció el micrófono de {2} {3}."
+	}
+	"Activity Muted Reason"
+	{
+		"es"		"{1} silenció el micrófono de {2} {3} ({4})."
+	}
+	"Activity Gagged"
+	{
+		"es"		"{1} bloqueó el chat de {2} {3}."
+	}
+	"Activity Gagged Reason"
+	{
+		"es"		"{1} bloqueó el chat de {2} {3} ({4})."
+	}
+	"Activity Silenced"
+	{
+		"es"		"{1} silenció por completo a {2} {3}."
+	}
+	"Activity Silenced Reason"
+	{
+		"es"		"{1} silenció por completo a {2} {3} ({4})."
+	}
+	"Activity Unmuted"
+	{
+		"es"		"{1} reactivó el micrófono de {2}."
+	}
+	"Activity Ungagged"
+	{
+		"es"		"{1} desbloqueó el chat de {2}."
+	}
+	"Activity Unsilenced"
+	{
+		"es"		"{1} quitó el silencio completo a {2}."
+	}
+	"Mute Usage"
+	{
+		"es"		"Uso: sm_mute <objetivo> [tiempo] [motivo] -- tiempo en minutos, o 30m / 2h / 1d / 1w, 0 para siempre; sin tiempo hasta la desconexión"
+	}
+	"Gag Usage"
+	{
+		"es"		"Uso: sm_gag <objetivo> [tiempo] [motivo]"
+	}
+	"Silence Usage"
+	{
+		"es"		"Uso: sm_silence <objetivo> [tiempo] [motivo]"
+	}
+	"Unmute Usage"
+	{
+		"es"		"Uso: sm_unmute <objetivo|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"es"		"Uso: sm_ungag <objetivo|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"es"		"Uso: sm_unsilence <objetivo|steamid>"
+	}
+}

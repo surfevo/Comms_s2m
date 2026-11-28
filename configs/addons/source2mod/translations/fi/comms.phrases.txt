@@ -1,0 +1,128 @@
+// Comms_s2m: Finnish phrases (fi). The English text and the #format lines are in ../comms.phrases.txt.
+"Phrases"
+{
+	"Prefix"
+	{
+		"fi"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"fi"		"ADMIN"
+	}
+	"See Console"
+	{
+		"fi"		"Katso tuloste konsolista."
+	}
+	"Nobody Punished"
+	{
+		"fi"		"Palvelimella ei ole ketään mykistettynä tai chat-kiellossa."
+	}
+	"No Permanent"
+	{
+		"fi"		"Pysyvä rangaistus vaatii oikeuden admin.comms.permanent."
+	}
+	"Database Not Ready"
+	{
+		"fi"		"Tietokantaan ei ole yhteyttä (katso palvelimen loki): vain rangaistukset ilman aikaa toimivat."
+	}
+	"For Session"
+	{
+		"fi"		"yhteyden katkeamiseen asti"
+	}
+	"Permanently"
+	{
+		"fi"		"pysyvästi"
+	}
+	"For Duration"
+	{
+		"fi"		"{1} ajaksi"
+	}
+	"You Were Muted"
+	{
+		"fi"		"Sinut mykistettiin {1}."
+	}
+	"You Were Gagged"
+	{
+		"fi"		"Sait chat-kiellon {1}."
+	}
+	"You Were Silenced"
+	{
+		"fi"		"Sinut hiljennettiin (puhe ja chat) {1}."
+	}
+	"You Are Gagged"
+	{
+		"fi"		"Sinulla on chat-kielto {1}."
+	}
+	"You Are Gagged Reason"
+	{
+		"fi"		"Sinulla on chat-kielto {1}: {2}"
+	}
+	"Mute Expired"
+	{
+		"fi"		"Mykistyksesi päättyi."
+	}
+	"Gag Expired"
+	{
+		"fi"		"Chat-kieltosi päättyi."
+	}
+	"Activity Muted"
+	{
+		"fi"		"{1} mykisti pelaajan {2} {3}."
+	}
+	"Activity Muted Reason"
+	{
+		"fi"		"{1} mykisti pelaajan {2} {3} ({4})."
+	}
+	"Activity Gagged"
+	{
+		"fi"		"{1} antoi pelaajalle {2} chat-kiellon {3}."
+	}
+	"Activity Gagged Reason"
+	{
+		"fi"		"{1} antoi pelaajalle {2} chat-kiellon {3} ({4})."
+	}
+	"Activity Silenced"
+	{
+		"fi"		"{1} hiljensi pelaajan {2} {3}."
+	}
+	"Activity Silenced Reason"
+	{
+		"fi"		"{1} hiljensi pelaajan {2} {3} ({4})."
+	}
+	"Activity Unmuted"
+	{
+		"fi"		"{1} poisti pelaajan {2} mykistyksen."
+	}
+	"Activity Ungagged"
+	{
+		"fi"		"{1} poisti pelaajan {2} chat-kiellon."
+	}
+	"Activity Unsilenced"
+	{
+		"fi"		"{1} poisti pelaajan {2} hiljennyksen."
+	}
+	"Mute Usage"
+	{
+		"fi"		"Käyttö: sm_mute <kohde> [aika] [syy] -- aika minuutteina, tai 30m / 2h / 1d / 1w, 0 pysyvästi; ilman aikaa yhteyden katkeamiseen asti"
+	}
+	"Gag Usage"
+	{
+		"fi"		"Käyttö: sm_gag <kohde> [aika] [syy]"
+	}
+	"Silence Usage"
+	{
+		"fi"		"Käyttö: sm_silence <kohde> [aika] [syy]"
+	}
+	"Unmute Usage"
+	{
+		"fi"		"Käyttö: sm_unmute <kohde|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"fi"		"Käyttö: sm_ungag <kohde|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"fi"		"Käyttö: sm_unsilence <kohde|steamid>"
+	}
+}
