@@ -36,12 +36,12 @@
  * Mute, gag and silence on Source2Mod, in SourcePawn: what SourceMod's
  * basecomm does, with timed punishments kept in a database (as SourceComms).
  *
- *   sm_mute / sm_gag / sm_silence <target> [time] [reason]
+ *   mute / gag / silence <target> [time] [reason]
  *       -> voice / chat / both. Without a time it lasts until the player
  *          leaves (SourceMod's basecomm); with one it is stored and holds
  *          across reconnects and map changes, 0 for good.
- *   sm_unmute / sm_ungag / sm_unsilence <target|steamid>
- *   sm_comms -> who is muted or gagged now
+ *   unmute / ungag / unsilence <target|steamid>
+ *   comms -> who is muted or gagged now
  *
  * Voice is Source2Mod's voice flags (Muted); chat is the PlayerChat hook,
  * which drops the line. The stored ones are in the table s2m_comms of a
@@ -155,15 +155,35 @@ public void OnPluginStart()
 	Source2ModScheduler.AddTimer(5.0, Timer_Check, 0, TIMER_FLAG_REPEAT);
 }
 
-// sm_<name> on the console and in chat; the bare name too where the engine
-// has none of that name (mute and gag are not engine commands).
-void RegisterCommsCommand(const char[] name, Source2ModChatHandler handler)
+// The bare name, as Source2Mod plugins name their commands ("kick", "!kick").
+// A name the engine (or another plugin) already has is registered as
+// sm_<name> instead: on the console that full name, in chat "!<name>" all the
+// same -- the core takes a chat command without its sm_ prefix (an older core
+// needs "!sm_<name>"). Registering the taken bare name would listen on the
+// engine's own command (its "exec" of every cfg, "+map" at the start). A
+// name of ours from before a hot reload is ours, not taken.
+void RegisterCommsCommand(const char[] name, Source2ModChatHandler handler, const char[] permission = PERM_COMMS)
 {
-	char prefixed[32];
-	Source2ModApi.Format(prefixed, sizeof(prefixed), "sm_%s", name);
-	Source2ModCommands.RegisterConCommand(prefixed, handler, PERM_COMMS);
-	if (!Source2ModCommands.Exists(name, true))
-		Source2ModCommands.RegisterConCommand(name, handler, PERM_COMMS);
+	if (Source2ModCommands.Exists(name, true) && !IsOwnCommand(name))
+	{
+		char prefixed[64];
+		Source2ModApi.Format(prefixed, sizeof(prefixed), "sm_%s", name);
+		Source2ModCommands.RegisterConCommand(prefixed, handler, permission);
+	}
+	else
+		Source2ModCommands.RegisterConCommand(name, handler, permission);
+}
+
+// Ours from before a hot reload: the core keeps the ConCommand and hands it
+// back; its help text says so ("Registered command: <name>").
+bool IsOwnCommand(const char[] name)
+{
+	char help[128], expected[128];
+	int flags[2];
+	if (!Source2ModCommands.GetInfo(name, help, sizeof(help), flags))
+		return false;
+	Source2ModApi.Format(expected, sizeof(expected), "Registered command: %s", name);
+	return Source2ModUtils.Equal(help, expected);
 }
 
 void RegisterConfig()
@@ -1018,7 +1038,7 @@ void LiftStored(int admin, const char[] steamId, int mask)
 }
 
 /* ============================================================================
- *   sm_comms
+ *   comms
  * ========================================================================== */
 
 // Everybody on the server who is muted or gagged, and for how long.

@@ -24,15 +24,15 @@ On the first start Source2Mod writes `addons/source2mod/configs/comms/config.jso
 
 ## Commands
 
-Each is `sm_<name>` on the console, as in SourceMod, and `!<name>` / `/<name>` in chat (also without the prefix on the console).
+Each command is its name on the console and `!<name>` / `/<name>` in chat.
 
 | Command | | Permission |
 |---|---|---|
-| `sm_mute <target> [time] [reason]` | no voice | `admin.comms` |
-| `sm_gag <target> [time] [reason]` | no chat | `admin.comms` |
-| `sm_silence <target> [time] [reason]` | neither | `admin.comms` |
-| `sm_unmute`, `sm_ungag`, `sm_unsilence <target\|steamid>` | lift it: players on the server, or a SteamID (any form) for somebody who left | `admin.comms` |
-| `sm_comms` | who on the server is muted or gagged, and for how long, in the console | `admin.comms` |
+| `mute <target> [time] [reason]` | no voice | `admin.comms` |
+| `gag <target> [time] [reason]` | no chat | `admin.comms` |
+| `silence <target> [time] [reason]` | neither | `admin.comms` |
+| `unmute`, `ungag`, `unsilence <target\|steamid>` | lift it: players on the server, or a SteamID (any form) for somebody who left | `admin.comms` |
+| `comms` | who on the server is muted or gagged, and for how long, in the console | `admin.comms` |
 
 The time is minutes, or `30m`, `2h`, `1d`, `1w`; `0` is for good and takes `admin.comms.permanent` (the server console may). Without a time the punishment lasts until the player leaves, as in SourceMod's basecomm; a second argument that is no time starts the reason. Targeting and immunity are the core's, so `@t` or `@all` work too.
 
