@@ -1,0 +1,8 @@
+{
+    "name": "comms",
+    "display_name": "Comms",
+    "description": "Mute, gag and silence: voice and chat, timed or for the session, kept in SQL",
+    "author": "Slynx (˙·٠● S l y n x ●٠·˙)",
+    "url": "https://github.com/SlynxCZ/Comms_s2m",
+    "version": "{{semver}} @ {{github-sha}}"
+}

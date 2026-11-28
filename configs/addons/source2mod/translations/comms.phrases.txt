@@ -1,0 +1,184 @@
+// Comms_s2m: every line the plugin prints. A language of your own goes next
+// to "en" in each phrase (or into translations/<code>/comms.phrases.txt).
+// The targeting errors ("No matching client", ...) are the core's common.phrases.
+"Phrases"
+{
+	"Prefix"
+	{
+		"en"		"[Comms]"
+		"cze"		"[Comms]"
+	}
+	"Anonymous Admin"
+	{
+		"en"		"ADMIN"
+		"cze"		"ADMIN"
+	}
+	"See Console"
+	{
+		"en"		"See your console for the output."
+		"cze"		"Výpis je v konzoli."
+	}
+	"Nobody Punished"
+	{
+		"en"		"Nobody on the server is muted or gagged."
+		"cze"		"Nikdo na serveru nemá mute ani gag."
+	}
+	"No Permanent"
+	{
+		"en"		"A permanent punishment needs the admin.comms.permanent permission."
+		"cze"		"Trest navždy potřebuje oprávnění admin.comms.permanent."
+	}
+	"Database Not Ready"
+	{
+		"en"		"The database is not connected (see the server log): only punishments without a time work."
+		"cze"		"Databáze není připojená (viz log serveru): fungují jen tresty bez času."
+	}
+
+	// ---- how long ----
+	"For Session"
+	{
+		"en"		"until they leave"
+		"cze"		"do odpojení"
+	}
+	"Permanently"
+	{
+		"en"		"permanently"
+		"cze"		"navždy"
+	}
+	"For Duration"
+	{
+		"#format"	"{1:s}"
+		"en"		"for {1}"
+		"cze"		"na {1}"
+	}
+
+	// ---- what the punished player reads ----
+	"You Were Muted"
+	{
+		"#format"	"{1:s}"
+		"en"		"You were muted {1}."
+		"cze"		"Dostal jsi mute {1}."
+	}
+	"You Were Gagged"
+	{
+		"#format"	"{1:s}"
+		"en"		"You were gagged {1}."
+		"cze"		"Dostal jsi gag {1}."
+	}
+	"You Were Silenced"
+	{
+		"#format"	"{1:s}"
+		"en"		"You were silenced (voice and chat) {1}."
+		"cze"		"Dostal jsi silence (hlas i chat) {1}."
+	}
+	"You Are Gagged"
+	{
+		"#format"	"{1:s}"
+		"en"		"You are gagged {1}."
+		"cze"		"Máš gag {1}."
+	}
+	"You Are Gagged Reason"
+	{
+		"#format"	"{1:s},{2:s}"
+		"en"		"You are gagged {1}: {2}"
+		"cze"		"Máš gag {1}: {2}"
+	}
+	"Mute Expired"
+	{
+		"en"		"Your mute is over."
+		"cze"		"Tvůj mute skončil."
+	}
+	"Gag Expired"
+	{
+		"en"		"Your gag is over."
+		"cze"		"Tvůj gag skončil."
+	}
+
+	// ---- in everybody's chat: {1} the admin, {2} who, {3} how long, {4} why ----
+	"Activity Muted"
+	{
+		"#format"	"{1:s},{2:s},{3:s},{4:s}"
+		"en"		"{1} muted {2} {3}."
+		"cze"		"{1} dal mute {2} {3}."
+	}
+	"Activity Muted Reason"
+	{
+		"#format"	"{1:s},{2:s},{3:s},{4:s}"
+		"en"		"{1} muted {2} {3} ({4})."
+		"cze"		"{1} dal mute {2} {3} ({4})."
+	}
+	"Activity Gagged"
+	{
+		"#format"	"{1:s},{2:s},{3:s},{4:s}"
+		"en"		"{1} gagged {2} {3}."
+		"cze"		"{1} dal gag {2} {3}."
+	}
+	"Activity Gagged Reason"
+	{
+		"#format"	"{1:s},{2:s},{3:s},{4:s}"
+		"en"		"{1} gagged {2} {3} ({4})."
+		"cze"		"{1} dal gag {2} {3} ({4})."
+	}
+	"Activity Silenced"
+	{
+		"#format"	"{1:s},{2:s},{3:s},{4:s}"
+		"en"		"{1} silenced {2} {3}."
+		"cze"		"{1} dal silence {2} {3}."
+	}
+	"Activity Silenced Reason"
+	{
+		"#format"	"{1:s},{2:s},{3:s},{4:s}"
+		"en"		"{1} silenced {2} {3} ({4})."
+		"cze"		"{1} dal silence {2} {3} ({4})."
+	}
+	"Activity Unmuted"
+	{
+		"#format"	"{1:s},{2:s},{3:s},{4:s}"
+		"en"		"{1} unmuted {2}."
+		"cze"		"{1} zrušil mute {2}."
+	}
+	"Activity Ungagged"
+	{
+		"#format"	"{1:s},{2:s},{3:s},{4:s}"
+		"en"		"{1} ungagged {2}."
+		"cze"		"{1} zrušil gag {2}."
+	}
+	"Activity Unsilenced"
+	{
+		"#format"	"{1:s},{2:s},{3:s},{4:s}"
+		"en"		"{1} unsilenced {2}."
+		"cze"		"{1} zrušil silence {2}."
+	}
+
+	// ---- command answers ----
+	"Mute Usage"
+	{
+		"en"		"Usage: sm_mute <target> [time] [reason] -- time in minutes, or 30m / 2h / 1d / 1w, 0 for good; without one until they leave"
+		"cze"		"Použití: sm_mute <cíl> [čas] [důvod] -- čas v minutách, nebo 30m / 2h / 1d / 1w, 0 navždy; bez času do odpojení"
+	}
+	"Gag Usage"
+	{
+		"en"		"Usage: sm_gag <target> [time] [reason]"
+		"cze"		"Použití: sm_gag <cíl> [čas] [důvod]"
+	}
+	"Silence Usage"
+	{
+		"en"		"Usage: sm_silence <target> [time] [reason]"
+		"cze"		"Použití: sm_silence <cíl> [čas] [důvod]"
+	}
+	"Unmute Usage"
+	{
+		"en"		"Usage: sm_unmute <target|steamid>"
+		"cze"		"Použití: sm_unmute <cíl|steamid>"
+	}
+	"Ungag Usage"
+	{
+		"en"		"Usage: sm_ungag <target|steamid>"
+		"cze"		"Použití: sm_ungag <cíl|steamid>"
+	}
+	"Unsilence Usage"
+	{
+		"en"		"Usage: sm_unsilence <target|steamid>"
+		"cze"		"Použití: sm_unsilence <cíl|steamid>"
+	}
+}

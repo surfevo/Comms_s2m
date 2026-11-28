@@ -1,0 +1,150 @@
+name: Continuous Integration
+
+# Three ways in: push a tag (releases that tag), change pushbuild.txt on main
+# (the version job picks the next v* tag and the release job creates it once
+# the build passes), or run it by hand (a build check, no release).
+#
+# One build: a .smx is SourcePawn bytecode, the same file on Linux and
+# Windows, so there is no per-platform job and no compiler to install --
+# spcomp comes with the Source2Mod SDK (scripts/ci-build.sh).
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - '*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+      build: ${{ steps.resolve.outputs.build }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Decide what this run is
+        id: resolve
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          case "$GITHUB_REF" in
+            refs/tags/*)
+              echo "tag=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+              echo "build=true" >> "$GITHUB_OUTPUT"
+              exit 0
+              ;;
+          esac
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -n "${BEFORE:-}" ] && git rev-parse -q --verify "$BEFORE^{commit}" >/dev/null; then
+            changed="$(git diff --name-only --diff-filter=M "$BEFORE" "$GITHUB_SHA")"
+          else
+            changed="$(git show --pretty= --name-only --diff-filter=M "$GITHUB_SHA")"
+          fi
+          if ! printf '%s\n' "$changed" | grep -qx 'pushbuild.txt'; then
+            echo "pushbuild.txt untouched -- nothing to build."
+            exit 0
+          fi
+          latest="$(git tag --list 'v*' --sort=-v:refname | head -n1)"
+          if [ -z "$latest" ]; then next="v1.0.0"; else next="${latest%.*}.$(( ${latest##*.} + 1 ))"; fi
+          while git rev-parse -q --verify "refs/tags/$next" >/dev/null; do
+            next="${next%.*}.$(( ${next##*.} + 1 ))"
+          done
+          echo "tag=$next" >> "$GITHUB_OUTPUT"
+          echo "build=true" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build (AMBuild, spcomp)
+    runs-on: ubuntu-latest
+    needs: version
+    if: needs.version.outputs.build == 'true'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Checkout AMBuild
+        uses: actions/checkout@v4
+        with:
+          repository: SlynxCZ/ambuild
+          path: ambuild
+      # AMBuild breaks on the runner's newest Python (importlib.machinery is no longer
+      # imported by importlib itself)
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install AMBuild
+        run: python -m pip install ./ambuild
+      - name: Build (AMBuild)
+        env:
+          SEMVER: ${{ needs.version.outputs.tag }}
+        run: bash scripts/ci-build.sh
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: comms
+          path: build/package/cs2
+          if-no-files-found: error
+
+  release:
+    name: Release
+    if: needs.version.outputs.tag != ''
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Create the tag
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        env:
+          TAG: ${{ needs.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "$TAG"
+          git push origin "refs/tags/$TAG"
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: comms
+          path: ./artifacts/package
+      # One archive, both platforms: the same .smx runs on either.
+      - name: Create the archive
+        env:
+          VERSION: ${{ needs.version.outputs.tag }}
+        run: tar -czf Comms_s2m_${VERSION}.tar.gz -C artifacts/package .
+      - name: Upload release archive
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: Comms_s2m_*.tar.gz
+          tag: ${{ needs.version.outputs.tag }}
+          file_glob: true
+          overwrite: true
+          release_name: "${{ needs.version.outputs.tag }}"
+
+      - name: Release notes (GitHub release + Discord)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_WEBHOOK: ${{ secrets.RELEASE_WEBHOOK }}
+        run: python3 .github/scripts/release_notes.py "${{ needs.version.outputs.tag }}" --project "Comms" --update-release
