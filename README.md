@@ -61,7 +61,7 @@ A line appended to `pushbuild.txt` on `main` makes the CI cut the next tag and p
 
 ## Translations
 
-`translations/comms.phrases.txt` has English (`en`) and Czech (`cze`); the targeting errors come from the core's `common.phrases`. Another language goes next to them in each phrase, or into `translations/<code>/comms.phrases.txt`; the codes are those of `configs/languages.cfg`.
+`translations/comms.phrases.txt` has every language of the core's `configs/languages.cfg` — the 32 SourceMod shipped for CS:GO, English and Czech included — in that one file; the targeting errors come from the core's `common.phrases`. A language of your own goes next to them in each phrase; a phrase it lacks falls back to English.
 
 ## License
 
