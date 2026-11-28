@@ -114,8 +114,9 @@ char g_DbName[64];
 StringMap g_Active[2];
 StringMap g_Reasons[2];
 
-// Session punishments: the user id of the player in the slot it is for (0
-// for none) and the reason. A slot that changes hands has another user id.
+// Session punishments: the user id + 1 of the player in the slot it is for
+// (0 for none: user id 0 is a real player, the first on the server) and the
+// reason. A slot that changes hands has another user id.
 int g_SessionUser[2][MAX_PLAYERS];
 char g_SessionReason[2][MAX_PLAYERS][128];
 
@@ -409,7 +410,7 @@ bool Has(int slot, int t, int &expires, char[] reason, int maxlen)
 		return false;
 
 	int userId = Source2ModClients.GetUserId(CPlayerSlot(slot));
-	if (g_SessionUser[t][slot] != 0 && g_SessionUser[t][slot] == userId)
+	if (g_SessionUser[t][slot] == userId + 1)
 	{
 		expires = SESSION;
 		Source2ModUtils.Copy(reason, maxlen, g_SessionReason[t][slot]);
@@ -880,7 +881,7 @@ void PunishOne(int admin, int slot, int mask, int minutes, const char[] reason)
 		// this session's.
 		if (expires == SESSION || steamId[0] == '\0')
 		{
-			g_SessionUser[t][slot] = userId;
+			g_SessionUser[t][slot] = userId + 1;
 			Source2ModUtils.Copy(g_SessionReason[t][slot], sizeof(g_SessionReason[][]), reason);
 			continue;
 		}
