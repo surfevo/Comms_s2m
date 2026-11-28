@@ -1,1 +1,2 @@
 # One line per release: append what changed and the CI cuts the next tag.
+First release: sm_mute, sm_gag and sm_silence for the session or for a time (kept in SQLite or MySQL), their lifts by target or SteamID, and sm_comms.
