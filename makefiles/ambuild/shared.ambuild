@@ -9,4 +9,5 @@ def IncludePaths(builder, SPPlugin):
   return [
     SPPlugin.scripting,
     os.path.join(builder.buildPath, 'versioning'),
+    os.path.join(builder.sourcePath, '..', 'CustomhudManager_s2m', 'public', 'scripting', 'customhudmanager'),
   ]

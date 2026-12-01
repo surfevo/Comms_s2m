@@ -21,6 +21,10 @@ if [ -z "${SOURCE2MOD_SDK:-}" ]; then
 fi
 echo "=== SOURCE2MOD_SDK=$SOURCE2MOD_SDK ==="
 
+if [ ! -d "$ROOT/../CustomhudManager_s2m" ]; then
+  echo "=== Cloning CustomhudManager_s2m for customhudmanager.inc ==="
+  git clone --depth 1 https://github.com/surfevo/CustomhudManager_s2m.git "$ROOT/../CustomhudManager_s2m"
+fi
 cd "$ROOT"
 export GITHUB_SHA_SHORT="$(git rev-parse --short HEAD)"
 rm -rf build

@@ -50,6 +50,7 @@
  */
 
 #include <source2mod/api>
+#include <customhudmanager>
 
 // Generated from plugin-metadata.json by tools/version_gen.py.
 #include "version_gen"
@@ -126,6 +127,16 @@ bool g_Had[2][MAX_PLAYERS];
 Source2ModTimer g_RefreshTimer;
 bool g_RefreshTimerRunning;
 
+bool g_HudLoaded;
+CustomHudMenu g_CommsHudMenu[MAX_PLAYERS];
+int g_MenuMask[MAX_PLAYERS];
+bool g_MenuLift[MAX_PLAYERS];
+int g_MenuTargetUser[MAX_PLAYERS];
+bool g_ChipShown[MAX_PLAYERS];
+
+int g_CommDurations[] = { SESSION, 10, 30, 60, 1440, 0 };
+char g_CommDurationLabels[6][] = { "Session", "10m", "30m", "1h", "1d", "Permanent" };
+
 public void OnPluginStart()
 {
 	Source2ModTranslations.LoadPhraseFile("common.phrases");
@@ -146,6 +157,7 @@ public void OnPluginStart()
 	RegisterCommsCommand("ungag", Cmd_Ungag);
 	RegisterCommsCommand("unsilence", Cmd_Unsilence);
 	RegisterCommsCommand("comms", Cmd_Comms);
+	RegisterCommsCommand("commsmenu", Cmd_CommsMenu);
 
 	Source2ModHooks.Hook(HookPoint_PlayerChat, OnPlayerChat, false);
 	Source2ModHooks.Hook(HookPoint_ClientPutInServer, OnClientPutInServer, true);
@@ -153,6 +165,47 @@ public void OnPluginStart()
 	// Expiry, and voice flags the core dropped: checked for everybody every
 	// few seconds. Cheap -- a lookup per player.
 	Source2ModScheduler.AddTimer(5.0, Timer_Check, 0, TIMER_FLAG_REPEAT);
+
+	g_HudLoaded = Source2ModNatives.LibraryExists("CustomHud");
+}
+
+public void OnPluginEnd()
+{
+	for (int i = 0; i < MAX_PLAYERS; i++)
+		CloseCommsHudMenu(i);
+}
+
+public void OnLibraryAdded(const char[] name)
+{
+	if (Source2ModUtils.Equal(name, "CustomHud"))
+		g_HudLoaded = true;
+}
+
+public void OnLibraryRemoved(const char[] name)
+{
+	if (Source2ModUtils.Equal(name, "CustomHud"))
+	{
+		g_HudLoaded = false;
+		for (int i = 0; i < MAX_PLAYERS; i++)
+		{
+			g_CommsHudMenu[i] = null;
+			g_ChipShown[i] = false;
+		}
+	}
+}
+
+bool HasHud()
+{
+	return g_HudLoaded && CustomHud.IsAvailable();
+}
+
+void CloseCommsHudMenu(int slot)
+{
+	if (slot >= 0 && slot < MAX_PLAYERS && g_CommsHudMenu[slot] != null)
+	{
+		delete g_CommsHudMenu[slot];
+		g_CommsHudMenu[slot] = null;
+	}
 }
 
 // The bare name, as Source2Mod plugins name their commands ("kick", "!kick").
@@ -466,16 +519,44 @@ void Check(int slot)
 	if (Human(slot) == NULL_ENTITY)
 	{
 		g_Had[COMM_MUTE][slot] = g_Had[COMM_GAG][slot] = false;
+		g_ChipShown[slot] = false;
 		return;
 	}
 	for (int t = 0; t < 2; t++)
 	{
 		bool has = HasAny(slot, t);
 		if (g_Had[t][slot] && !has)
+		{
 			PrintTo(slot, "%t", t == COMM_MUTE ? "Mute Expired" : "Gag Expired");
+			if (HasHud())
+				CustomHud.ShowToast(CPlayerSlot(slot), HudToast_Success, "COMMS RESTORED", t == COMM_MUTE ? "Voice mute expired" : "Chat gag expired", 4.0);
+		}
 		g_Had[t][slot] = has;
 	}
 	Source2ModVoice.SetVoiceFlags(slot, g_Had[COMM_MUTE][slot] ? view_as<int>(Source2ModVoice_Muted) : view_as<int>(Source2ModVoice_Normal));
+	if (HasHud())
+	{
+		if (g_Had[COMM_MUTE][slot] && g_Had[COMM_GAG][slot])
+		{
+			CustomHud.ShowStatus(CPlayerSlot(slot), 0, "COMMS", "SILENCED", HudColor_Red);
+			g_ChipShown[slot] = true;
+		}
+		else if (g_Had[COMM_MUTE][slot])
+		{
+			CustomHud.ShowStatus(CPlayerSlot(slot), 0, "VOICE", "MUTED", HudColor_Red);
+			g_ChipShown[slot] = true;
+		}
+		else if (g_Had[COMM_GAG][slot])
+		{
+			CustomHud.ShowStatus(CPlayerSlot(slot), 0, "CHAT", "GAGGED", HudColor_Orange);
+			g_ChipShown[slot] = true;
+		}
+		else if (g_ChipShown[slot])
+		{
+			CustomHud.HideStatus(CPlayerSlot(slot), 0);
+			g_ChipShown[slot] = false;
+		}
+	}
 }
 
 void CheckAll()
@@ -513,6 +594,8 @@ public Source2ModAction OnPlayerChat(PlayerChatContext ctx, bool post)
 		PrintTo(slot, "%t", "You Are Gagged Reason", left, reason);
 	else
 		PrintTo(slot, "%t", "You Are Gagged", left);
+	if (HasHud())
+		CustomHud.ShowToast(CPlayerSlot(slot), HudToast_Warning, "CHAT GAGGED", left, 3.0);
 	return Action_Supersede;
 }
 
@@ -832,6 +915,14 @@ void Punish(Source2ModCommandContext ctx, Source2ModCommandArgs args, int mask, 
 	args.ArgS(line, sizeof(line));
 	if (CountArgs(line) < 1)
 	{
+		int caller = ctx.GetPlayerSlot().Get();
+		if (Human(caller) != NULL_ENTITY)
+		{
+			g_MenuMask[caller] = mask;
+			g_MenuLift[caller] = false;
+			OpenCommsPlayersMenu(caller);
+			return;
+		}
 		Reply(ctx, "%t", usage);
 		return;
 	}
@@ -916,6 +1007,8 @@ void PunishOne(int admin, int slot, int mask, int minutes, const char[] reason)
 	Source2ModApi.Format(phrase, sizeof(phrase), "You Were %s", mask == MASK_SILENCE ? "Silenced" : (mask == MASK_MUTE ? "Muted" : "Gagged"));
 	Source2ModTranslations.FormatPhrase(text, sizeof(text), CPlayerSlot(slot), phrase, left);
 	ChatTo(slot, text);
+	if (HasHud())
+		CustomHud.ShowToast(CPlayerSlot(slot), HudToast_Danger, "COMMS RESTRICTED", text, 5.0);
 	Check(slot);
 }
 
@@ -963,6 +1056,14 @@ void Lift(Source2ModCommandContext ctx, Source2ModCommandArgs args, int mask, co
 	args.ArgS(line, sizeof(line));
 	if (CountArgs(line) < 1)
 	{
+		int caller = ctx.GetPlayerSlot().Get();
+		if (Human(caller) != NULL_ENTITY)
+		{
+			g_MenuMask[caller] = mask;
+			g_MenuLift[caller] = true;
+			OpenCommsPlayersMenu(caller);
+			return;
+		}
 		Reply(ctx, "%t", usage);
 		return;
 	}
@@ -1074,4 +1175,269 @@ public void Cmd_Comms(Source2ModCommandContext ctx, Source2ModCommandArgs args, 
 		Reply(ctx, "%t", "Nobody Punished");
 	else if (caller != NULL_ENTITY && ctx.IsFromChat())
 		Reply(ctx, "%t", "See Console");
+}
+
+/* ============================================================================
+ *   Comms Menu (Panorama HUD with CenterHtmlMenu fallback)
+ * ========================================================================== */
+
+public void Cmd_CommsMenu(Source2ModCommandContext ctx, Source2ModCommandArgs args, bool post)
+{
+	int slot = ctx.GetPlayerSlot().Get();
+	if (Human(slot) == NULL_ENTITY)
+		return;
+	OpenCommsMainMenu(slot);
+}
+
+void OpenCommsMainMenu(int slot)
+{
+	if (HasHud())
+	{
+		CloseCommsHudMenu(slot);
+		CustomHudMenu menu = new CustomHudMenu("COMMS MANAGEMENT");
+		menu.Position = HudMenu_Left;
+		menu.DimBackground = false;
+		menu.CaptureInput = false;
+		menu.CaptureWhenDead = true;
+		menu.AddOption("Mute Player\nVOICE", HudComms_Action, MASK_MUTE);
+		menu.AddOption("Gag Player\nCHAT", HudComms_Action, MASK_GAG);
+		menu.AddOption("Silence Player\nVOICE + CHAT", HudComms_Action, MASK_SILENCE);
+		menu.AddOption("Unmute Player\nRESTORE", HudComms_Action, MASK_MUTE | 16);
+		menu.AddOption("Ungag Player\nRESTORE", HudComms_Action, MASK_GAG | 16);
+		menu.AddOption("Unsilence Player\nRESTORE", HudComms_Action, MASK_SILENCE | 16);
+		g_CommsHudMenu[slot] = menu;
+		menu.Open(CPlayerSlot(slot));
+		return;
+	}
+
+	CenterHtmlMenu menu = new CenterHtmlMenu("Comms Management");
+	menu.PostSelect = PostSelect_Close;
+	menu.OnEnd(CommsMenu_End);
+	menu.AddMenuOption("Mute Player", HtmlComms_Action, MASK_MUTE);
+	menu.AddMenuOption("Gag Player", HtmlComms_Action, MASK_GAG);
+	menu.AddMenuOption("Silence Player", HtmlComms_Action, MASK_SILENCE);
+	menu.AddMenuOption("Unmute Player", HtmlComms_Action, MASK_MUTE | 16);
+	menu.AddMenuOption("Ungag Player", HtmlComms_Action, MASK_GAG | 16);
+	menu.AddMenuOption("Unsilence Player", HtmlComms_Action, MASK_SILENCE | 16);
+	Source2ModMenus.OpenCenterHtmlMenu(CCSPlayerController.FromSlot(CPlayerSlot(slot)), menu);
+}
+
+public void CommsMenu_End(CCSPlayerController player, CenterHtmlMenu menu, CenterHtmlMenuEnd reason)
+{
+	delete menu;
+}
+
+public void HudComms_Action(CCSPlayerController player, CustomHudMenu menu, int option, any data)
+{
+	int slot = player.GetSlot();
+	g_MenuMask[slot] = data & 3;
+	g_MenuLift[slot] = (data & 16) != 0;
+	Source2ModScheduler.NextFrame(Task_OpenCommsPlayers, Source2ModClients.GetUserId(CPlayerSlot(slot)));
+}
+
+public void HtmlComms_Action(CCSPlayerController player, CenterHtmlMenu menu, int option, any data)
+{
+	int slot = player.GetSlot();
+	g_MenuMask[slot] = data & 3;
+	g_MenuLift[slot] = (data & 16) != 0;
+	Source2ModScheduler.NextFrame(Task_OpenCommsPlayers, Source2ModClients.GetUserId(CPlayerSlot(slot)));
+}
+
+public void Task_OpenCommsPlayers(any userId)
+{
+	CPlayerSlot s = Source2ModClients.FromUserId(userId);
+	if (s.Get() >= 0 && Human(s.Get()) != NULL_ENTITY)
+		OpenCommsPlayersMenu(s.Get());
+}
+
+void OpenCommsPlayersMenu(int slot)
+{
+	char title[48];
+	if (g_MenuLift[slot])
+		Source2ModUtils.Copy(title, sizeof(title), g_MenuMask[slot] == MASK_SILENCE ? "UNSILENCE PLAYER" : (g_MenuMask[slot] == MASK_MUTE ? "UNMUTE PLAYER" : "UNGAG PLAYER"));
+	else
+		Source2ModUtils.Copy(title, sizeof(title), g_MenuMask[slot] == MASK_SILENCE ? "SILENCE PLAYER" : (g_MenuMask[slot] == MASK_MUTE ? "MUTE PLAYER" : "GAG PLAYER"));
+
+	if (HasHud())
+	{
+		CloseCommsHudMenu(slot);
+		CustomHudMenu menu = new CustomHudMenu(title);
+		menu.Position = HudMenu_Left;
+		menu.DimBackground = false;
+		menu.CaptureInput = false;
+		menu.CaptureWhenDead = true;
+
+		char name[MAX_NAME_LENGTH], label[192], sub[32];
+		int count = 0;
+		for (int i = 0; i < MaxClients && i < MAX_PLAYERS; i++)
+		{
+			CCSPlayerController p = Human(i);
+			if (p == NULL_ENTITY)
+				continue;
+			bool muted = HasAny(i, COMM_MUTE);
+			bool gagged = HasAny(i, COMM_GAG);
+			if (g_MenuLift[slot] && !((g_MenuMask[slot] & MASK_MUTE) && muted) && !((g_MenuMask[slot] & MASK_GAG) && gagged))
+				continue;
+			p.GetPlayerName(name, sizeof(name));
+			bool immune = (i != slot) && !Source2ModPermissions.CanTarget(CPlayerSlot(slot), CPlayerSlot(i));
+			if (immune) Source2ModUtils.Copy(sub, sizeof(sub), "IMMUNE");
+			else if (muted && gagged) Source2ModUtils.Copy(sub, sizeof(sub), "SILENCED");
+			else if (muted) Source2ModUtils.Copy(sub, sizeof(sub), "MUTED");
+			else if (gagged) Source2ModUtils.Copy(sub, sizeof(sub), "GAGGED");
+			else Source2ModUtils.Copy(sub, sizeof(sub), "ACTIVE");
+			Source2ModApi.Format(label, sizeof(label), "%s\n%s", name, sub);
+			menu.AddOption(label, HudComms_Player, Source2ModClients.GetUserId(CPlayerSlot(i)), immune);
+			count++;
+		}
+		if (count == 0)
+			menu.AddOption("No players available", HudComms_Player, -1, true);
+		g_CommsHudMenu[slot] = menu;
+		menu.Open(CPlayerSlot(slot));
+		return;
+	}
+
+	CenterHtmlMenu menu = new CenterHtmlMenu(title);
+	menu.PostSelect = PostSelect_Close;
+	menu.OnEnd(CommsMenu_End);
+	char name[MAX_NAME_LENGTH];
+	int count = 0;
+	for (int i = 0; i < MaxClients && i < MAX_PLAYERS; i++)
+	{
+		CCSPlayerController p = Human(i);
+		if (p == NULL_ENTITY)
+			continue;
+		bool muted = HasAny(i, COMM_MUTE);
+		bool gagged = HasAny(i, COMM_GAG);
+		if (g_MenuLift[slot] && !((g_MenuMask[slot] & MASK_MUTE) && muted) && !((g_MenuMask[slot] & MASK_GAG) && gagged))
+			continue;
+		p.GetPlayerName(name, sizeof(name));
+		bool immune = (i != slot) && !Source2ModPermissions.CanTarget(CPlayerSlot(slot), CPlayerSlot(i));
+		menu.AddMenuOption(name, HtmlComms_Player, Source2ModClients.GetUserId(CPlayerSlot(i)), immune);
+		count++;
+	}
+	if (count == 0)
+		menu.AddMenuOption("No players available", HtmlComms_Player, -1, true);
+	Source2ModMenus.OpenCenterHtmlMenu(CCSPlayerController.FromSlot(CPlayerSlot(slot)), menu);
+}
+
+public void HudComms_Player(CCSPlayerController player, CustomHudMenu menu, int option, any data)
+{
+	int slot = player.GetSlot();
+	if (data < 0)
+	{
+		CloseCommsHudMenu(slot);
+		return;
+	}
+	g_MenuTargetUser[slot] = data;
+	if (g_MenuLift[slot])
+	{
+		CloseCommsHudMenu(slot);
+		ExecuteCommsMenu(slot, SESSION);
+	}
+	else
+		Source2ModScheduler.NextFrame(Task_OpenCommsDuration, Source2ModClients.GetUserId(CPlayerSlot(slot)));
+}
+
+public void HtmlComms_Player(CCSPlayerController player, CenterHtmlMenu menu, int option, any data)
+{
+	int slot = player.GetSlot();
+	if (data < 0)
+		return;
+	g_MenuTargetUser[slot] = data;
+	if (g_MenuLift[slot])
+		ExecuteCommsMenu(slot, SESSION);
+	else
+		Source2ModScheduler.NextFrame(Task_OpenCommsDuration, Source2ModClients.GetUserId(CPlayerSlot(slot)));
+}
+
+public void Task_OpenCommsDuration(any userId)
+{
+	CPlayerSlot s = Source2ModClients.FromUserId(userId);
+	if (s.Get() >= 0 && Human(s.Get()) != NULL_ENTITY)
+		OpenCommsDurationMenu(s.Get());
+}
+
+void OpenCommsDurationMenu(int slot)
+{
+	bool canPerm = Source2ModPermissions.PlayerHasPermission(CPlayerSlot(slot), PERM_PERMANENT);
+	if (HasHud())
+	{
+		CloseCommsHudMenu(slot);
+		CustomHudMenu menu = new CustomHudMenu("COMMS DURATION");
+		menu.Position = HudMenu_Left;
+		menu.Grid = true;
+		menu.DimBackground = false;
+		menu.CaptureInput = false;
+		menu.CaptureWhenDead = true;
+		char label[48];
+		for (int i = 0; i < sizeof(g_CommDurations); i++)
+		{
+			bool disabled = (g_CommDurations[i] == 0 && !canPerm) || (g_CommDurations[i] != SESSION && !g_DbReady);
+			Source2ModApi.Format(label, sizeof(label), "%s\n%s", g_CommDurationLabels[i], g_CommDurations[i] == SESSION ? "TEMP" : (g_CommDurations[i] == 0 ? "FOREVER" : "TIMED"));
+			menu.AddOption(label, HudComms_Duration, g_CommDurations[i], disabled);
+		}
+		g_CommsHudMenu[slot] = menu;
+		menu.Open(CPlayerSlot(slot));
+		return;
+	}
+
+	CenterHtmlMenu menu = new CenterHtmlMenu("Comms Duration");
+	menu.PostSelect = PostSelect_Close;
+	menu.OnEnd(CommsMenu_End);
+	for (int i = 0; i < sizeof(g_CommDurations); i++)
+	{
+		bool disabled = (g_CommDurations[i] == 0 && !canPerm) || (g_CommDurations[i] != SESSION && !g_DbReady);
+		menu.AddMenuOption(g_CommDurationLabels[i], HtmlComms_Duration, g_CommDurations[i], disabled);
+	}
+	Source2ModMenus.OpenCenterHtmlMenu(CCSPlayerController.FromSlot(CPlayerSlot(slot)), menu);
+}
+
+public void HudComms_Duration(CCSPlayerController player, CustomHudMenu menu, int option, any data)
+{
+	int slot = player.GetSlot();
+	CloseCommsHudMenu(slot);
+	ExecuteCommsMenu(slot, data);
+}
+
+public void HtmlComms_Duration(CCSPlayerController player, CenterHtmlMenu menu, int option, any data)
+{
+	ExecuteCommsMenu(player.GetSlot(), data);
+}
+
+void ExecuteCommsMenu(int admin, int minutes)
+{
+	if (!Source2ModPermissions.PlayerHasPermission(CPlayerSlot(admin), PERM_COMMS))
+		return;
+	CPlayerSlot targetSlot = Source2ModClients.FromUserId(g_MenuTargetUser[admin]);
+	int target = targetSlot.Get();
+	if (target < 0 || Human(target) == NULL_ENTITY)
+		return;
+	if (target != admin && !Source2ModPermissions.CanTarget(CPlayerSlot(admin), targetSlot))
+		return;
+
+	char name[MAX_NAME_LENGTH];
+	Human(target).GetPlayerName(name, sizeof(name));
+
+	if (g_MenuLift[admin])
+	{
+		for (int t = 0; t < 2; t++)
+			if (g_MenuMask[admin] & (1 << t))
+				g_SessionUser[t][target] = 0;
+		char steamId[32];
+		SteamIdOf(target, steamId, sizeof(steamId));
+		LiftStored(admin, steamId, g_MenuMask[admin]);
+		Check(target);
+		ShowAction(admin, g_MenuMask[admin], true, name, SESSION, "");
+		if (HasHud())
+			CustomHud.ShowToast(targetSlot, HudToast_Success, "COMMS RESTORED", "Restriction lifted by admin", 4.0);
+		return;
+	}
+
+	if (minutes == 0 && !Source2ModPermissions.PlayerHasPermission(CPlayerSlot(admin), PERM_PERMANENT))
+		return;
+	if (minutes != SESSION && !g_DbReady)
+		return;
+
+	PunishOne(admin, target, g_MenuMask[admin], minutes, "");
+	ShowAction(admin, g_MenuMask[admin], false, name, minutes, "");
 }

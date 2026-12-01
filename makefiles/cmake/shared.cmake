@@ -28,8 +28,9 @@ endif ()
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
         ${CMAKE_SOURCE_DIR}/plugin-metadata.json)
 
-# Where the compiler looks: Source2Mod's include set, version_gen.inc.
+# Where the compiler looks: Source2Mod's include set, version_gen.inc, CustomhudManager.
 set(SPCOMP_INCLUDE_DIRS
     ${SOURCE2MOD_SCRIPTING_INCLUDE}
     ${VERSION_GEN_DIR}
+    ${CMAKE_SOURCE_DIR}/../CustomhudManager_s2m/public/scripting/customhudmanager
 )
