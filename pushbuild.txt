@@ -3,3 +3,4 @@ First release: sm_mute, sm_gag and sm_silence for the session or for a time (kep
 A mute or gag without a time works on the first player on the server too (user id 0 counted as nobody).
 Commands are named without sm_ (sm_ and s2m_ still work on the console); a name the engine has is sm_<name> on the console and !<name> in chat with Source2Mod v1.0.70+.
 Add optional CustomhudManager HUD comms menu, status chips, and toast notifications.
+Undefine REQUIRE_PLUGIN before including customhudmanager and avoid unnecessary CustomHud.IsAvailable checks when no comms chip is active.

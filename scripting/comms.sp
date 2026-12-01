@@ -50,7 +50,9 @@
  */
 
 #include <source2mod/api>
+#undef REQUIRE_PLUGIN
 #include <customhudmanager>
+#define REQUIRE_PLUGIN
 
 // Generated from plugin-metadata.json by tools/version_gen.py.
 #include "version_gen"
@@ -534,7 +536,7 @@ void Check(int slot)
 		g_Had[t][slot] = has;
 	}
 	Source2ModVoice.SetVoiceFlags(slot, g_Had[COMM_MUTE][slot] ? view_as<int>(Source2ModVoice_Muted) : view_as<int>(Source2ModVoice_Normal));
-	if (HasHud())
+	if ((g_Had[COMM_MUTE][slot] || g_Had[COMM_GAG][slot] || g_ChipShown[slot]) && HasHud())
 	{
 		if (g_Had[COMM_MUTE][slot] && g_Had[COMM_GAG][slot])
 		{
