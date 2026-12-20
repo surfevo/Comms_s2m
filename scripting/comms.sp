@@ -100,6 +100,10 @@ enum struct Settings
 	int refreshSeconds;
 	bool activityEnabled;
 	bool activityNames;
+	bool hudEnabled;        // master toggle for CustomhudManager integration
+	bool hudMenu;           // use Panorama HUD for !commsmenu (false: CenterHtmlMenu)
+	bool hudToasts;         // show mute/gag notifications via Panorama toasts
+	bool hudStatusChip;     // show active mute/gag status chip under round timer
 }
 
 Settings g_Settings;
@@ -169,6 +173,7 @@ public void OnPluginStart()
 	Source2ModScheduler.AddTimer(5.0, Timer_Check, 0, TIMER_FLAG_REPEAT);
 
 	g_HudLoaded = Source2ModNatives.LibraryExists("CustomHud");
+	Source2ModApi.Log("[Comms] Loaded (CustomHud library=%s, hud=%s, menu=%s, chip=%s)", g_HudLoaded ? "present" : "absent", g_Settings.hudEnabled ? "enabled" : "disabled", g_Settings.hudMenu ? "panorama" : "html", g_Settings.hudStatusChip ? "on" : "off");
 }
 
 public void OnPluginEnd()
@@ -180,7 +185,10 @@ public void OnPluginEnd()
 public void OnLibraryAdded(const char[] name)
 {
 	if (Source2ModUtils.Equal(name, "CustomHud"))
+	{
 		g_HudLoaded = true;
+		Source2ModApi.Log("[Comms] CustomHud library detected; Panorama comms menu/chips/toasts active");
+	}
 }
 
 public void OnLibraryRemoved(const char[] name)
@@ -193,12 +201,13 @@ public void OnLibraryRemoved(const char[] name)
 			g_CommsHudMenu[i] = null;
 			g_ChipShown[i] = false;
 		}
+		Source2ModApi.Log("[Comms] CustomHud library removed; falling back to CenterHtmlMenu");
 	}
 }
 
 bool HasHud()
 {
-	return g_HudLoaded && CustomHud.IsAvailable();
+	return g_Settings.hudEnabled && g_HudLoaded && CustomHud.IsAvailable();
 }
 
 void CloseCommsHudMenu(int slot)
@@ -248,6 +257,10 @@ void RegisterConfig()
 	defaults.AddInt("RefreshSeconds", 60, "How often the punishments in force are read from the database again");
 	defaults.AddBool("/Activity/Enabled", true, "Tell everybody in chat who was muted or gagged");
 	defaults.AddBool("/Activity/ShowNames", true, "Name the admin in it (false: \"ADMIN\")");
+	defaults.AddBool("/Hud/Enabled", true, "Enable optional CustomhudManager integration");
+	defaults.AddBool("/Hud/Menu", true, "Use Panorama HUD for !commsmenu (false: CenterHtmlMenu)");
+	defaults.AddBool("/Hud/Toasts", true, "Show mute/gag notifications as Panorama toast cards");
+	defaults.AddBool("/Hud/StatusChip", true, "Show active mute/gag status chip in the top HUD bar");
 
 	// The handle lives as long as the plugin; OnConfig gets it on every reload.
 	defaults.Register("config", OnConfig);
@@ -265,6 +278,10 @@ public void OnConfig(Source2ModConfig config, ConfigChange reason)
 	g_Settings.refreshSeconds = Clamp(CfgInt(config, "/RefreshSeconds", 60), 10, 3600);
 	g_Settings.activityEnabled = CfgBool(config, "/Activity/Enabled", true);
 	g_Settings.activityNames = CfgBool(config, "/Activity/ShowNames", true);
+	g_Settings.hudEnabled = CfgBool(config, "/Hud/Enabled", true);
+	g_Settings.hudMenu = CfgBool(config, "/Hud/Menu", true);
+	g_Settings.hudToasts = CfgBool(config, "/Hud/Toasts", true);
+	g_Settings.hudStatusChip = CfgBool(config, "/Hud/StatusChip", true);
 
 	if (g_Db == null || !Source2ModUtils.Equal(g_DbName, g_Settings.database))
 		ConnectDatabase();
@@ -530,28 +547,31 @@ void Check(int slot)
 		if (g_Had[t][slot] && !has)
 		{
 			PrintTo(slot, "%t", t == COMM_MUTE ? "Mute Expired" : "Gag Expired");
-			if (HasHud())
+			if (HasHud() && g_Settings.hudToasts)
 				CustomHud.ShowToast(CPlayerSlot(slot), HudToast_Success, "COMMS RESTORED", t == COMM_MUTE ? "Voice mute expired" : "Chat gag expired", 4.0);
 		}
 		g_Had[t][slot] = has;
 	}
 	Source2ModVoice.SetVoiceFlags(slot, g_Had[COMM_MUTE][slot] ? view_as<int>(Source2ModVoice_Muted) : view_as<int>(Source2ModVoice_Normal));
-	if ((g_Had[COMM_MUTE][slot] || g_Had[COMM_GAG][slot] || g_ChipShown[slot]) && HasHud())
+	if (HasHud())
 	{
-		if (g_Had[COMM_MUTE][slot] && g_Had[COMM_GAG][slot])
+		if (g_Settings.hudStatusChip && (g_Had[COMM_MUTE][slot] || g_Had[COMM_GAG][slot]))
 		{
-			CustomHud.ShowStatus(CPlayerSlot(slot), 0, "COMMS", "SILENCED", HudColor_Red);
-			g_ChipShown[slot] = true;
-		}
-		else if (g_Had[COMM_MUTE][slot])
-		{
-			CustomHud.ShowStatus(CPlayerSlot(slot), 0, "VOICE", "MUTED", HudColor_Red);
-			g_ChipShown[slot] = true;
-		}
-		else if (g_Had[COMM_GAG][slot])
-		{
-			CustomHud.ShowStatus(CPlayerSlot(slot), 0, "CHAT", "GAGGED", HudColor_Orange);
-			g_ChipShown[slot] = true;
+			if (g_Had[COMM_MUTE][slot] && g_Had[COMM_GAG][slot])
+			{
+				CustomHud.ShowStatus(CPlayerSlot(slot), 0, "COMMS", "SILENCED", HudColor_Red);
+				g_ChipShown[slot] = true;
+			}
+			else if (g_Had[COMM_MUTE][slot])
+			{
+				CustomHud.ShowStatus(CPlayerSlot(slot), 0, "VOICE", "MUTED", HudColor_Red);
+				g_ChipShown[slot] = true;
+			}
+			else if (g_Had[COMM_GAG][slot])
+			{
+				CustomHud.ShowStatus(CPlayerSlot(slot), 0, "CHAT", "GAGGED", HudColor_Orange);
+				g_ChipShown[slot] = true;
+			}
 		}
 		else if (g_ChipShown[slot])
 		{
@@ -596,7 +616,7 @@ public Source2ModAction OnPlayerChat(PlayerChatContext ctx, bool post)
 		PrintTo(slot, "%t", "You Are Gagged Reason", left, reason);
 	else
 		PrintTo(slot, "%t", "You Are Gagged", left);
-	if (HasHud())
+	if (HasHud() && g_Settings.hudToasts)
 		CustomHud.ShowToast(CPlayerSlot(slot), HudToast_Warning, "CHAT GAGGED", left, 3.0);
 	return Action_Supersede;
 }
@@ -1009,7 +1029,7 @@ void PunishOne(int admin, int slot, int mask, int minutes, const char[] reason)
 	Source2ModApi.Format(phrase, sizeof(phrase), "You Were %s", mask == MASK_SILENCE ? "Silenced" : (mask == MASK_MUTE ? "Muted" : "Gagged"));
 	Source2ModTranslations.FormatPhrase(text, sizeof(text), CPlayerSlot(slot), phrase, left);
 	ChatTo(slot, text);
-	if (HasHud())
+	if (HasHud() && g_Settings.hudToasts)
 		CustomHud.ShowToast(CPlayerSlot(slot), HudToast_Danger, "COMMS RESTRICTED", text, 5.0);
 	Check(slot);
 }
@@ -1193,7 +1213,7 @@ public void Cmd_CommsMenu(Source2ModCommandContext ctx, Source2ModCommandArgs ar
 
 void OpenCommsMainMenu(int slot)
 {
-	if (HasHud())
+	if (HasHud() && g_Settings.hudMenu)
 	{
 		CloseCommsHudMenu(slot);
 		CustomHudMenu menu = new CustomHudMenu("COMMS MANAGEMENT");
@@ -1362,7 +1382,7 @@ public void Task_OpenCommsDuration(any userId)
 void OpenCommsDurationMenu(int slot)
 {
 	bool canPerm = Source2ModPermissions.PlayerHasPermission(CPlayerSlot(slot), PERM_PERMANENT);
-	if (HasHud())
+	if (HasHud() && g_Settings.hudMenu)
 	{
 		CloseCommsHudMenu(slot);
 		CustomHudMenu menu = new CustomHudMenu("COMMS DURATION");
@@ -1430,7 +1450,7 @@ void ExecuteCommsMenu(int admin, int minutes)
 		LiftStored(admin, steamId, g_MenuMask[admin]);
 		Check(target);
 		ShowAction(admin, g_MenuMask[admin], true, name, SESSION, "");
-		if (HasHud())
+		if (HasHud() && g_Settings.hudToasts)
 			CustomHud.ShowToast(targetSlot, HudToast_Success, "COMMS RESTORED", "Restriction lifted by admin", 4.0);
 		return;
 	}
